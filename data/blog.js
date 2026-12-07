@@ -322,6 +322,7 @@ module.exports = [
           ['Turnkey, standard scope', 'Most commercial & residential builds', '₹₹ to ₹₹₹'],
           ['Turnkey, complex or fast-track scope', 'Multiple trades, tight deadlines, large sites', '₹₹₹ to ₹₹₹₹'],
         ] },
+      { type: 'p', text: 'As a rough guide from our own projects, a turnkey contract typically comes in around 25% above hiring and coordinating the same trades separately. That premium pays for planning, sequencing and single-point accountability, and it often narrows once the delays, rework and change orders of an owner-managed project are counted.' },
 
       { type: 'h2', text: 'How to choose' },
       { type: 'ul', items: [
@@ -354,7 +355,7 @@ module.exports = [
     ],
     cta: {
       headline: 'Buying glass in bulk? Talk to our Glass Imports and Trading team.',
-      text: 'One flexible point of supply across glass types, thicknesses and brands.',
+      text: 'Saint-Gobain, Modiguard and Sapphire glass, across types and thicknesses, from one flexible point of supply.',
       links: [{ href: '/business/glass-wholesale', label: 'Glass Imports and Trading' }],
     },
     content: [
@@ -393,7 +394,7 @@ module.exports = [
         "<strong>First time buying glass in bulk</strong> → a wholesaler who can advise across product lines, rather than a single plant's fixed range.",
       ] },
 
-      { type: 'p', text: 'Essar Sons Group’s <a href="/business/glass-wholesale">Glass Imports and Trading</a> division sources and stocks glass across multiple types, thicknesses, and brands, giving contractors, fabricators, and retailers one flexible point of supply instead of several plant relationships to manage. For a quote matched to your actual order size and timeline, reach out directly, or use the Call and WhatsApp buttons on this page.' },
+      { type: 'p', text: 'Essar Sons Group’s <a href="/business/glass-wholesale">Glass Imports and Trading</a> division sources and stocks glass across multiple types, thicknesses, and brands — including Saint-Gobain, Modiguard and Sapphire — giving contractors, fabricators, and retailers one flexible point of supply instead of several plant relationships to manage. For a quote matched to your actual order size and timeline, reach out directly, or use the Call and WhatsApp buttons on this page.' },
     ],
   },
   {
