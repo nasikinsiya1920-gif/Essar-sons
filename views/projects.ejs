@@ -2,18 +2,25 @@
 <%- include('partials/nav') %>
 <%- include('partials/breadcrumb', { crumb: 'Projects' }) %>
 
-<main>
-  <section class="section" data-reveal>
-    <div class="container">
-      <span class="eyebrow">All Work &middot; Essar Sons Group</span>
-      <h1 class="hero-h1 hero-h1-page" data-word-reveal>Projects across the group.</h1>
-      <p class="lead">Every project the group has delivered, across architectural glass, wholesale supply, fabrication and construction. Filter by division.</p>
-    </div>
-  </section>
+<%
+  var ordered = projects.slice().sort(function(a, b) { return (b.year || 0) - (a.year || 0); });
+  var sizes = ['xl', 'tall', 'md', 'lg'];
+  var divisionNames = { architectural: 'Architectural Glass', wholesale: 'Glass Imports & Trading', windoors: 'Facade & Fenestration', lifters: 'Industrial Lifting', constructions: 'Construction' };
+%>
 
-  <section class="section section-tight" data-reveal>
+<main class="bento-page">
+  <script>document.documentElement.classList.add('bento-js');</script>
+  <section class="bento-band">
     <div class="container">
-      <div class="filter-bar" id="projectFilters">
+      <div class="bento-head" data-bento>
+        <div>
+          <span class="eyebrow eyebrow-light">All Work &middot; Essar Sons Group</span>
+          <h1 class="bento-title">Projects across the group.</h1>
+        </div>
+        <p class="bento-intro">Every project the group has delivered, across architectural glass, wholesale supply, fabrication and construction.</p>
+      </div>
+
+      <div class="filter-bar bento-filters" id="projectFilters" data-bento>
         <button class="filter-pill is-active" data-filter="all">All Projects</button>
         <button class="filter-pill" data-filter="architectural">Architectural Glass</button>
         <button class="filter-pill" data-filter="wholesale">Glass Imports and Trading</button>
@@ -21,33 +28,38 @@
         <button class="filter-pill" data-filter="lifters">Industrial Lifting &amp; Rigging</button>
         <button class="filter-pill" data-filter="constructions">Construction</button>
       </div>
-      <p class="filter-count"><span id="projectCount"><%= projects.length %></span> projects</p>
+      <p class="filter-count bento-count"><span id="projectCount"><%= projects.length %></span> projects</p>
 
-      <div class="project-grid" id="projectGrid">
-        <% projects.forEach(function(p, i) { %>
-          <a href="/projects/<%= p.slug %>" class="project-card" data-divisions="<%= p.divisions.join(' ') %>">
-            <div class="project-card-media" style="background-image:url('<%= p.img || p.bannerImage %>')">
-              <span class="project-card-badge">0<%= i + 1 %></span>
-            </div>
-            <div class="project-card-body">
-              <h3><%= p.title %></h3>
-              <p><%= p.desc %></p>
-              <div class="project-card-meta">
-                <div><strong>Client</strong><span><%= p.client %></span></div>
-                <div><strong>Location</strong><span><%= p.location %></span></div>
-                <div><strong>Year</strong><span><%= p.year %></span></div>
+      <div class="bento-grid" id="projectGrid">
+        <% ordered.forEach(function(p, i) {
+             var size = sizes[i % sizes.length];
+             var label = p.division || divisionNames[p.divisions[0]] || '';
+             var media = p.video
+               ? { type: 'video', src: p.video, poster: p.img, alt: p.title }
+               : { type: 'image', src: p.img || p.bannerImage, alt: p.title };
+        %>
+          <a href="/projects/<%= p.slug %>" class="project-card bento-tile bento-<%= size %>" data-divisions="<%= p.divisions.join(' ') %>" data-bento>
+            <%- include('partials/bento-media', { media: media }) %>
+            <div class="bento-overlay">
+              <div class="bento-topline">
+                <span class="bento-num"><%= p.year %></span>
+                <% if (label) { %><span class="bento-tag"><%= label %></span><% } %>
               </div>
+              <h2 class="bento-name"><%= p.title %></h2>
+              <% if (size === 'xl') { %><p class="bento-desc"><%= p.desc %></p><% } %>
+              <span class="bento-meta"><%= p.location %></span>
+              <span class="bento-arrow" aria-hidden="true">&rarr;</span>
             </div>
           </a>
         <% }); %>
-      </div>
-    </div>
-  </section>
 
-  <section class="section band-dark text-center" data-reveal>
-    <div class="container">
-      <h2 class="h2">Have a project that needs glass thinking early?</h2>
-      <a href="/contact" class="btn btn-primary">Start a Conversation</a>
+        <div class="bento-tile bento-cta" data-bento>
+          <div class="bento-panel">
+            <h2 class="bento-cta-title">Have a project that needs glass thinking early?</h2>
+            <a href="/contact" class="btn btn-primary">Start a Conversation &rarr;</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </main>

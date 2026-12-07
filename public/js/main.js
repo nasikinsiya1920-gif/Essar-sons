@@ -338,6 +338,7 @@
         if (match) shown++;
       });
       if (projectCount) projectCount.textContent = shown;
+      projectGrid.classList.toggle('is-filtered', filter !== 'all');
     }
 
     filterBar.querySelectorAll('.filter-pill').forEach(function (pill) {
@@ -349,5 +350,73 @@
     });
 
     applyFilter('all');
+  }
+})();
+
+/* ------------------------------------------------------------------
+   Bento pages (projects list + detail): scroll reveal with stagger,
+   gentle media parallax, and lazy autoplaying muted videos.
+   ------------------------------------------------------------------ */
+(function () {
+  var tiles = document.querySelectorAll('[data-bento]');
+  if (!tiles.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal: tiles entering together are staggered by 90ms each.
+  if ('IntersectionObserver' in window && !reduce) {
+    var batch = [];
+    var flush = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { batch.push(e.target); io.unobserve(e.target); }
+      });
+      if (!flush) {
+        flush = requestAnimationFrame(function () {
+          batch.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left; });
+          batch.forEach(function (el, i) { el.style.setProperty('--bento-delay', (i * 0.09) + 's'); el.classList.add('is-in'); });
+          batch = []; flush = null;
+        });
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    tiles.forEach(function (t) { io.observe(t); });
+  } else {
+    tiles.forEach(function (t) { t.classList.add('is-in'); });
+  }
+
+  // Parallax: media drifts up to ~6% of its tile as the tile crosses the screen.
+  var wraps = document.querySelectorAll('[data-bento-parallax]');
+  if (wraps.length && !reduce) {
+    var ticking = false;
+    var update = function () {
+      var vh = window.innerHeight;
+      wraps.forEach(function (w) {
+        var r = w.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var progress = (r.top + r.height / 2 - vh / 2) / (vh + r.height); // about -0.5 .. 0.5
+        w.style.transform = 'translate3d(0,' + (progress * r.height * -0.12).toFixed(1) + 'px,0)';
+      });
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  // Videos load only when near the screen, play muted on loop, pause when off-screen.
+  var vids = document.querySelectorAll('video[data-lazy-video]');
+  if (vids.length && 'IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          var s = v.querySelector('source[data-src]');
+          if (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); v.load(); }
+          if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '200px 0px' });
+    vids.forEach(function (v) { vo.observe(v); });
   }
 })();

@@ -1,0 +1,13 @@
+<%
+  // Expects: media ({ type: 'image'|'video', src, poster?, alt? })
+  // Wrapper drifts on scroll (parallax); inner element settles from a zoom on reveal.
+%>
+<div class="bento-media-wrap" data-bento-parallax>
+  <% if (media.type === 'video') { %>
+    <video class="bento-media" muted loop playsinline preload="none" poster="<%= media.poster %>" data-lazy-video aria-label="<%= media.alt %>">
+      <source data-src="<%= media.src %>" type="video/mp4">
+    </video>
+  <% } else { %>
+    <img class="bento-media" src="<%= media.src %>" alt="<%= media.alt %>" loading="lazy">
+  <% } %>
+</div>
