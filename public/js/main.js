@@ -338,6 +338,7 @@
         if (match) shown++;
       });
       if (projectCount) projectCount.textContent = shown;
+      projectGrid.classList.toggle('is-filtered', filter !== 'all');
     }
 
     filterBar.querySelectorAll('.filter-pill').forEach(function (pill) {

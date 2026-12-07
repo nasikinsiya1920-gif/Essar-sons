@@ -20,114 +20,136 @@
   var divisionLabel = project.division || (divisionMatch && divisionMatch.name);
   var divisionHref = project.divisionSlug ? '/business/' + project.divisionSlug : (divisionMatch && divisionMatch.href);
 
-  var facts = [];
-  if (project.client) facts.push(['Client', project.client]);
-  if (project.location) facts.push(['Location', project.location]);
-  if (project.year) facts.push(['Year', project.year]);
-  if (project.stationsCovered) facts.push(['Stations Covered', project.stationsCovered]);
+  var galleryImages = (project.gallery && project.gallery.length) ? project.gallery : [];
+  var hasStory = project.scope || project.challenge || (project.approach && project.approach.length) || project.differentiator;
+  var pad = function(n) { return n < 10 ? '0' + n : '' + n; };
 %>
 
-<main>
-  <section class="hero hero-firm band-dark" style="background-image: linear-gradient(180deg, rgba(14,42,59,0.55) 0%, rgba(14,42,59,0.88) 100%), url('<%= heroMedia %>')">
-    <div class="container hero-content">
-      <% if (divisionLabel) { %><span class="eyebrow eyebrow-light"><%= divisionLabel %></span><% } %>
-      <h1 class="hero-h1 hero-h1-page" data-word-reveal><%= project.title %></h1>
-      <p class="hero-lead"><%= project.outcome || project.desc %></p>
-    </div>
-  </section>
-
-  <% if (facts.length) { %>
-    <section class="section" data-reveal>
-      <div class="container">
-        <%- include('partials/stat-grid', { stats: facts, cols: facts.length }) %>
-      </div>
-    </section>
-  <% } %>
-
-  <% if (project.scope) { %>
-    <section class="section band-gray" data-reveal>
-      <div class="container article-body">
-        <span class="eyebrow">Scope of Work</span>
-        <p class="lead"><%= project.scope %></p>
-      </div>
-    </section>
-  <% } %>
-
-  <% if (project.challenge) { %>
-    <section class="section" data-reveal>
-      <div class="container article-body">
-        <span class="eyebrow">The Challenge</span>
-        <h2 class="h2" style="font-size: clamp(22px, 2.4vw, 32px);">What made this job hard.</h2>
-        <p><%= project.challenge %></p>
-      </div>
-    </section>
-  <% } %>
-
-  <% if (project.approach && project.approach.length) { %>
-    <section class="section band-gray" data-reveal>
-      <div class="container article-body">
-        <span class="eyebrow">Our Approach</span>
-        <h2 class="h2" style="font-size: clamp(22px, 2.4vw, 32px);">How we delivered it.</h2>
-        <ul class="article-list">
-          <% project.approach.forEach(function(step) { %>
-            <li><%= step %></li>
-          <% }); %>
-        </ul>
-      </div>
-    </section>
-  <% } %>
-
-  <% if (project.differentiator) { %>
-    <section class="section" data-reveal>
-      <div class="container article-body">
-        <span class="eyebrow">What Set This Apart</span>
-        <p class="lead"><%= project.differentiator %></p>
-      </div>
-    </section>
-  <% } %>
-
-  <%
-    var galleryImages = (project.gallery && project.gallery.length) ? project.gallery : ((project.img && !project.video) ? [{ src: project.img, alt: project.title }] : []);
-  %>
-  <% if (galleryImages.length) { %>
-    <section class="section band-gray" data-reveal>
-      <div class="container">
-        <span class="eyebrow">Gallery</span>
-        <h2 class="h2" style="font-size: clamp(22px, 2.4vw, 32px); margin-bottom: 24px;">On site.</h2>
-        <div class="project-gallery-grid project-gallery-grid-<%= galleryImages.length === 1 ? 'single' : 'multi' %>">
-          <% galleryImages.forEach(function(g) { %>
-            <div class="project-gallery-item">
-              <img src="<%= g.src %>" alt="<%= g.alt || project.title %>" loading="lazy">
-            </div>
-          <% }); %>
-        </div>
-      </div>
-    </section>
-  <% } else if (project.video) { %>
-    <section class="section band-gray" data-reveal>
-      <div class="container">
-        <div class="strip-image">
-          <video controls style="width: 100%; display: block;">
-            <source src="<%= project.video %>" type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </section>
-  <% } %>
-
-  <% if (divisionLabel && divisionHref) { %>
-    <section class="section band-dark text-center" data-reveal>
-      <div class="container">
-        <span class="eyebrow eyebrow-light">Where This Fits</span>
-        <h2 class="h2">Delivered by our <%= divisionLabel %> division.</h2>
-        <a href="<%= divisionHref %>" class="btn btn-primary">Visit <%= divisionLabel %> &rarr;</a>
-      </div>
-    </section>
-  <% } %>
-
-  <section class="section text-center" data-reveal>
+<main class="bento-page">
+  <section class="bento-band bento-band-detail">
     <div class="container">
-      <a href="/projects" class="text-link">&larr; Back to All Projects</a>
+      <div class="bento-grid bento-detail">
+
+        <!-- Hero: image with a coloured title panel, like the reference's lead tile -->
+        <div class="bento-tile bento-hero tone-navy" data-reveal>
+          <div class="bento-media" style="background-image:url('<%= heroMedia %>')" role="img" aria-label="<%= project.title %>"></div>
+          <div class="bento-panel">
+            <% if (divisionLabel) { %><span class="bento-tag"><%= divisionLabel %></span><% } %>
+            <h1 class="bento-name bento-name-xl"><%= project.title %></h1>
+            <p class="bento-desc"><%= project.outcome || project.desc %></p>
+          </div>
+        </div>
+
+        <% if (project.year) { %>
+          <div class="bento-tile bento-fact tone-amber" data-reveal>
+            <div class="bento-panel">
+              <span class="bento-tag">Year</span>
+              <span class="bento-num bento-num-xl"><%= project.year %></span>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (project.client) { %>
+          <div class="bento-tile bento-fact tone-teal" data-reveal>
+            <div class="bento-panel">
+              <span class="bento-tag">Client</span>
+              <span class="bento-fact-value"><%= project.client %></span>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (project.location) { %>
+          <div class="bento-tile bento-fact tone-light" data-reveal>
+            <div class="bento-panel">
+              <span class="bento-tag">Location</span>
+              <span class="bento-fact-value"><%= project.location %></span>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (project.scope) { %>
+          <div class="bento-tile bento-span-8 tone-light" data-reveal>
+            <div class="bento-panel">
+              <span class="bento-tag">Scope of Work</span>
+              <p class="bento-lead"><%= project.scope %></p>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (project.stationsCovered) { %>
+          <div class="bento-tile bento-span-4 tone-teal" data-reveal>
+            <div class="bento-panel">
+              <span class="bento-num bento-num-xl"><%= pad(project.stationsCovered) %></span>
+              <span class="bento-tag">Stations Covered</span>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (project.challenge) { %>
+          <div class="bento-tile bento-span-6 tone-navy" data-reveal>
+            <div class="bento-panel">
+              <span class="bento-tag">The Challenge</span>
+              <h2 class="bento-name">What made this job hard.</h2>
+              <p class="bento-body"><%= project.challenge %></p>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (project.approach && project.approach.length) { %>
+          <div class="bento-tile bento-span-6 tone-light" data-reveal>
+            <div class="bento-panel">
+              <span class="bento-tag">Our Approach</span>
+              <h2 class="bento-name">How we delivered it.</h2>
+              <ol class="bento-steps">
+                <% project.approach.forEach(function(step, i) { %>
+                  <li><span class="bento-step-num"><%= pad(i + 1) %></span><span><%= step %></span></li>
+                <% }); %>
+              </ol>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (project.differentiator) { %>
+          <div class="bento-tile bento-span-<%= galleryImages.length ? 8 : 12 %> tone-amber" data-reveal>
+            <div class="bento-panel">
+              <span class="bento-tag">What Set This Apart</span>
+              <p class="bento-quote"><%= project.differentiator %></p>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (project.video) { %>
+          <div class="bento-tile bento-span-12 bento-video tone-navy" data-reveal>
+            <video controls playsinline preload="metadata" poster="<%= project.img %>">
+              <source src="<%= project.video %>" type="video/mp4">
+            </video>
+          </div>
+        <% } %>
+
+        <% galleryImages.forEach(function(g, i) { %>
+          <div class="bento-tile bento-photo bento-span-<%= (project.differentiator && i === 0) ? 4 : 6 %>" data-reveal>
+            <img src="<%= g.src %>" alt="<%= g.alt || project.title %>" loading="lazy">
+          </div>
+        <% }); %>
+
+        <% if (divisionLabel && divisionHref) { %>
+          <div class="bento-tile bento-span-8 tone-teal bento-cta-tile" data-reveal>
+            <div class="bento-panel">
+              <span class="bento-tag">Where This Fits</span>
+              <h2 class="bento-name">Delivered by our <%= divisionLabel %> division.</h2>
+              <a href="<%= divisionHref %>" class="btn btn-navy">Visit <%= divisionLabel %> &rarr;</a>
+            </div>
+          </div>
+        <% } %>
+
+        <a href="/projects" class="bento-tile bento-span-<%= (divisionLabel && divisionHref) ? 4 : 12 %> tone-light bento-back" data-reveal>
+          <div class="bento-panel">
+            <span class="bento-tag">More Work</span>
+            <span class="bento-name">&larr; All Projects</span>
+          </div>
+        </a>
+
+      </div>
     </div>
   </section>
 </main>
