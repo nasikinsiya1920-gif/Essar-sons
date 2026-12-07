@@ -1123,8 +1123,8 @@ body:not(.home) .intro-overlay { display: none; }
 
 .follow-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-  gap: 32px;
+  grid-template-columns: 1fr;
+  gap: 56px;
   margin-top: 32px;
 }
 .follow-block { min-width: 0; }
