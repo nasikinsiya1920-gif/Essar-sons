@@ -21,6 +21,11 @@ const PROJECTS = [
     title: 'Glass Bridge Floor Construction at Meril Life Sciences',
     desc: 'A structural glass floor for the connecting bridge between towers — first of its kind for an office building in India.',
     img: '/img/content/meril-glass-bridge.png',
+    gallery: [
+      { src: '/img/content/meril-glass-bridge.png', alt: 'Glass bridge connecting the two Meril Life Sciences towers' },
+      { src: '/img/content/bridge-lookup.png', alt: 'Looking up at the glass-floored bridge between the Meril towers' },
+      { src: '/img/content/bridge-aerial-install.png', alt: 'Aerial view of a glass floor panel being craned into place on the bridge' },
+    ],
     client: 'Meril Life Sciences',
     location: 'Vapi, Gujarat',
     year: '2023',

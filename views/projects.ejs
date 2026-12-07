@@ -3,18 +3,16 @@
 <%- include('partials/breadcrumb', { crumb: 'Projects' }) %>
 
 <%
-  // Newest first, so the latest project takes the large feature tile.
   var ordered = projects.slice().sort(function(a, b) { return (b.year || 0) - (a.year || 0); });
-  // Bento rhythm: tile size and colour repeat in a fixed pattern.
-  var sizes = ['xl', 'tall', 'wide', 'sq', 'sq', 'wide'];
-  var tones = ['navy', 'teal', 'amber', 'light', 'navy', 'teal'];
+  var sizes = ['xl', 'tall', 'md', 'lg'];
   var divisionNames = { architectural: 'Architectural Glass', wholesale: 'Glass Imports & Trading', windoors: 'Facade & Fenestration', lifters: 'Industrial Lifting', constructions: 'Construction' };
 %>
 
 <main class="bento-page">
-  <section class="bento-band" data-reveal>
+  <script>document.documentElement.classList.add('bento-js');</script>
+  <section class="bento-band">
     <div class="container">
-      <div class="bento-head">
+      <div class="bento-head" data-bento>
         <div>
           <span class="eyebrow eyebrow-light">All Work &middot; Essar Sons Group</span>
           <h1 class="bento-title">Projects across the group.</h1>
@@ -22,7 +20,7 @@
         <p class="bento-intro">Every project the group has delivered, across architectural glass, wholesale supply, fabrication and construction.</p>
       </div>
 
-      <div class="filter-bar bento-filters" id="projectFilters">
+      <div class="filter-bar bento-filters" id="projectFilters" data-bento>
         <button class="filter-pill is-active" data-filter="all">All Projects</button>
         <button class="filter-pill" data-filter="architectural">Architectural Glass</button>
         <button class="filter-pill" data-filter="wholesale">Glass Imports and Trading</button>
@@ -33,31 +31,32 @@
       <p class="filter-count bento-count"><span id="projectCount"><%= projects.length %></span> projects</p>
 
       <div class="bento-grid" id="projectGrid">
-        <% ordered.forEach(function(p, i) { 
+        <% ordered.forEach(function(p, i) {
              var size = sizes[i % sizes.length];
-             var tone = tones[i % tones.length];
              var label = p.division || divisionNames[p.divisions[0]] || '';
+             var media = p.video
+               ? { type: 'video', src: p.video, poster: p.img, alt: p.title }
+               : { type: 'image', src: p.img || p.bannerImage, alt: p.title };
         %>
-          <a href="/projects/<%= p.slug %>" class="project-card bento-tile bento-<%= size %> tone-<%= tone %>" data-divisions="<%= p.divisions.join(' ') %>">
-            <div class="bento-media" style="background-image:url('<%= p.img || p.bannerImage %>')" role="img" aria-label="<%= p.title %>"></div>
-            <div class="bento-panel">
+          <a href="/projects/<%= p.slug %>" class="project-card bento-tile bento-<%= size %>" data-divisions="<%= p.divisions.join(' ') %>" data-bento>
+            <%- include('partials/bento-media', { media: media }) %>
+            <div class="bento-overlay">
               <div class="bento-topline">
                 <span class="bento-num"><%= p.year %></span>
                 <% if (label) { %><span class="bento-tag"><%= label %></span><% } %>
               </div>
               <h2 class="bento-name"><%= p.title %></h2>
-              <% if (size === 'xl' || size === 'tall') { %><p class="bento-desc"><%= p.desc %></p><% } %>
-              <span class="bento-meta"><%= p.location %><% if (p.client) { %> &middot; <%= p.client %><% } %></span>
+              <% if (size === 'xl') { %><p class="bento-desc"><%= p.desc %></p><% } %>
+              <span class="bento-meta"><%= p.location %></span>
               <span class="bento-arrow" aria-hidden="true">&rarr;</span>
             </div>
           </a>
         <% }); %>
 
-        <div class="bento-tile bento-cta tone-amber">
+        <div class="bento-tile bento-cta" data-bento>
           <div class="bento-panel">
-            <span class="bento-tag">Start a Conversation</span>
-            <h2 class="bento-name">Have a project that needs glass thinking early?</h2>
-            <a href="/contact" class="btn btn-navy">Talk to Our Team &rarr;</a>
+            <h2 class="bento-cta-title">Have a project that needs glass thinking early?</h2>
+            <a href="/contact" class="btn btn-primary">Start a Conversation &rarr;</a>
           </div>
         </div>
       </div>

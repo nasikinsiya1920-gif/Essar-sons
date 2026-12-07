@@ -15,102 +15,98 @@
 </script>
 
 <%
-  var heroMedia = project.bannerImage || project.img;
   var divisionMatch = divisions.find(function(d) { return d.key === project.divisions[0]; });
   var divisionLabel = project.division || (divisionMatch && divisionMatch.name);
   var divisionHref = project.divisionSlug ? '/business/' + project.divisionSlug : (divisionMatch && divisionMatch.href);
-
-  var galleryImages = (project.gallery && project.gallery.length) ? project.gallery : [];
-  var hasStory = project.scope || project.challenge || (project.approach && project.approach.length) || project.differentiator;
   var pad = function(n) { return n < 10 ? '0' + n : '' + n; };
+
+  // Every distinct image for this project, in order, without repeats.
+  var images = [];
+  var seen = {};
+  function addImg(src, alt) { if (src && !seen[src]) { seen[src] = 1; images.push({ type: 'image', src: src, alt: alt || project.title }); } }
+  addImg(project.bannerImage); addImg(project.img);
+  (project.gallery || []).forEach(function(g) { addImg(g.src, g.alt); });
+
+  // Hero: the video if there is one (its still is the poster), else the first image.
+  var hero;
+  if (project.video) {
+    hero = { type: 'video', src: project.video, poster: project.img || project.bannerImage, alt: project.title };
+    images = images.filter(function(m) { return m.src !== hero.poster; });
+  } else {
+    hero = images.shift();
+  }
+
+  var hasStory = project.scope || project.challenge || (project.approach && project.approach.length);
+  var storyImage = hasStory && images.length ? images.shift() : null;
+
+  var facts = [];
+  if (project.year) facts.push(['Year', project.year]);
+  if (project.client) facts.push(['Client', project.client]);
+  if (project.location) facts.push(['Location', project.location]);
+  if (project.stationsCovered) facts.push(['Stations', pad(project.stationsCovered)]);
 %>
 
 <main class="bento-page">
+  <script>document.documentElement.classList.add('bento-js');</script>
   <section class="bento-band bento-band-detail">
     <div class="container">
       <div class="bento-grid bento-detail">
 
-        <!-- Hero: image with a coloured title panel, like the reference's lead tile -->
-        <div class="bento-tile bento-hero tone-navy" data-reveal>
-          <div class="bento-media" style="background-image:url('<%= heroMedia %>')" role="img" aria-label="<%= project.title %>"></div>
-          <div class="bento-panel">
-            <% if (divisionLabel) { %><span class="bento-tag"><%= divisionLabel %></span><% } %>
-            <h1 class="bento-name bento-name-xl"><%= project.title %></h1>
-            <p class="bento-desc"><%= project.outcome || project.desc %></p>
+        <!-- 1. Hero: full-width image/video with title and key facts on it -->
+        <div class="bento-tile bento-hero" data-bento>
+          <%- include('partials/bento-media', { media: hero }) %>
+          <div class="bento-overlay bento-overlay-hero">
+            <% if (divisionLabel) { %><span class="bento-tag" data-bento-line><%= divisionLabel %></span><% } %>
+            <h1 class="bento-name bento-name-xl" data-bento-line><%= project.title %></h1>
+            <p class="bento-desc" data-bento-line><%= project.outcome || project.desc %></p>
+            <% if (facts.length) { %>
+              <dl class="bento-facts" data-bento-line>
+                <% facts.forEach(function(f) { %>
+                  <div><dt><%= f[0] %></dt><dd><%= f[1] %></dd></div>
+                <% }); %>
+              </dl>
+            <% } %>
           </div>
         </div>
 
-        <% if (project.year) { %>
-          <div class="bento-tile bento-fact tone-amber" data-reveal>
+        <!-- 2. The story (scope, challenge, approach) in one tile, beside a photo -->
+        <% if (hasStory) { %>
+          <div class="bento-tile bento-story bento-span-<%= storyImage ? 7 : 12 %>" data-bento>
             <div class="bento-panel">
-              <span class="bento-tag">Year</span>
-              <span class="bento-num bento-num-xl"><%= project.year %></span>
+              <% if (project.scope) { %>
+                <span class="bento-tag">Scope of Work</span>
+                <p class="bento-lead"><%= project.scope %></p>
+              <% } %>
+              <div class="bento-story-cols <%= storyImage ? '' : 'is-wide' %>">
+                <% if (project.challenge) { %>
+                  <div>
+                    <span class="bento-tag">The Challenge</span>
+                    <p class="bento-body"><%= project.challenge %></p>
+                  </div>
+                <% } %>
+                <% if (project.approach && project.approach.length) { %>
+                  <div>
+                    <span class="bento-tag">Our Approach</span>
+                    <ol class="bento-steps">
+                      <% project.approach.forEach(function(step, i) { %>
+                        <li><span class="bento-step-num"><%= pad(i + 1) %></span><span><%= step %></span></li>
+                      <% }); %>
+                    </ol>
+                  </div>
+                <% } %>
+              </div>
             </div>
           </div>
-        <% } %>
-
-        <% if (project.client) { %>
-          <div class="bento-tile bento-fact tone-teal" data-reveal>
-            <div class="bento-panel">
-              <span class="bento-tag">Client</span>
-              <span class="bento-fact-value"><%= project.client %></span>
+          <% if (storyImage) { %>
+            <div class="bento-tile bento-photo bento-span-5" data-bento>
+              <%- include('partials/bento-media', { media: storyImage }) %>
             </div>
-          </div>
+          <% } %>
         <% } %>
 
-        <% if (project.location) { %>
-          <div class="bento-tile bento-fact tone-light" data-reveal>
-            <div class="bento-panel">
-              <span class="bento-tag">Location</span>
-              <span class="bento-fact-value"><%= project.location %></span>
-            </div>
-          </div>
-        <% } %>
-
-        <% if (project.scope) { %>
-          <div class="bento-tile bento-span-8 tone-light" data-reveal>
-            <div class="bento-panel">
-              <span class="bento-tag">Scope of Work</span>
-              <p class="bento-lead"><%= project.scope %></p>
-            </div>
-          </div>
-        <% } %>
-
-        <% if (project.stationsCovered) { %>
-          <div class="bento-tile bento-span-4 tone-teal" data-reveal>
-            <div class="bento-panel">
-              <span class="bento-num bento-num-xl"><%= pad(project.stationsCovered) %></span>
-              <span class="bento-tag">Stations Covered</span>
-            </div>
-          </div>
-        <% } %>
-
-        <% if (project.challenge) { %>
-          <div class="bento-tile bento-span-6 tone-navy" data-reveal>
-            <div class="bento-panel">
-              <span class="bento-tag">The Challenge</span>
-              <h2 class="bento-name">What made this job hard.</h2>
-              <p class="bento-body"><%= project.challenge %></p>
-            </div>
-          </div>
-        <% } %>
-
-        <% if (project.approach && project.approach.length) { %>
-          <div class="bento-tile bento-span-6 tone-light" data-reveal>
-            <div class="bento-panel">
-              <span class="bento-tag">Our Approach</span>
-              <h2 class="bento-name">How we delivered it.</h2>
-              <ol class="bento-steps">
-                <% project.approach.forEach(function(step, i) { %>
-                  <li><span class="bento-step-num"><%= pad(i + 1) %></span><span><%= step %></span></li>
-                <% }); %>
-              </ol>
-            </div>
-          </div>
-        <% } %>
-
+        <!-- 3. What set it apart -->
         <% if (project.differentiator) { %>
-          <div class="bento-tile bento-span-<%= galleryImages.length ? 8 : 12 %> tone-amber" data-reveal>
+          <div class="bento-tile bento-quote-tile bento-span-12" data-bento>
             <div class="bento-panel">
               <span class="bento-tag">What Set This Apart</span>
               <p class="bento-quote"><%= project.differentiator %></p>
@@ -118,36 +114,31 @@
           </div>
         <% } %>
 
-        <% if (project.video) { %>
-          <div class="bento-tile bento-span-12 bento-video tone-navy" data-reveal>
-            <video controls playsinline preload="metadata" poster="<%= project.img %>">
-              <source src="<%= project.video %>" type="video/mp4">
-            </video>
-          </div>
-        <% } %>
-
-        <% galleryImages.forEach(function(g, i) { %>
-          <div class="bento-tile bento-photo bento-span-<%= (project.differentiator && i === 0) ? 4 : 6 %>" data-reveal>
-            <img src="<%= g.src %>" alt="<%= g.alt || project.title %>" loading="lazy">
+        <!-- 4. Remaining photos, large -->
+        <% var spans = images.length === 1 ? [12] : images.length === 2 ? [7, 5] : [12, 6, 6, 7, 5]; %>
+        <% images.forEach(function(m, i) { %>
+          <div class="bento-tile bento-photo bento-photo-<%= spans[i % spans.length] === 12 ? 'wide' : 'std' %> bento-span-<%= spans[i % spans.length] %>" data-bento>
+            <%- include('partials/bento-media', { media: m }) %>
           </div>
         <% }); %>
 
-        <% if (divisionLabel && divisionHref) { %>
-          <div class="bento-tile bento-span-8 tone-teal bento-cta-tile" data-reveal>
-            <div class="bento-panel">
-              <span class="bento-tag">Where This Fits</span>
-              <h2 class="bento-name">Delivered by our <%= divisionLabel %> division.</h2>
-              <a href="<%= divisionHref %>" class="btn btn-navy">Visit <%= divisionLabel %> &rarr;</a>
+        <!-- 5. One closing tile: division link + back to projects -->
+        <div class="bento-tile bento-cta bento-span-12" data-bento>
+          <div class="bento-panel">
+            <div>
+              <% if (divisionLabel && divisionHref) { %>
+                <span class="bento-tag">Where This Fits</span>
+                <h2 class="bento-cta-title">Delivered by our <%= divisionLabel %> division.</h2>
+              <% } else { %>
+                <h2 class="bento-cta-title">See more of our work.</h2>
+              <% } %>
+            </div>
+            <div class="bento-cta-actions">
+              <% if (divisionLabel && divisionHref) { %><a href="<%= divisionHref %>" class="btn btn-primary">Visit <%= divisionLabel %> &rarr;</a><% } %>
+              <a href="/projects" class="bento-back-link">&larr; All Projects</a>
             </div>
           </div>
-        <% } %>
-
-        <a href="/projects" class="bento-tile bento-span-<%= (divisionLabel && divisionHref) ? 4 : 12 %> tone-light bento-back" data-reveal>
-          <div class="bento-panel">
-            <span class="bento-tag">More Work</span>
-            <span class="bento-name">&larr; All Projects</span>
-          </div>
-        </a>
+        </div>
 
       </div>
     </div>
