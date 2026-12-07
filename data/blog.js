@@ -274,4 +274,318 @@ module.exports = [
       { type: 'p', text: 'Essar Sons Group’s lifting equipment division supplies, installs, and maintains hoists for construction and industrial clients across capacity ranges and duty cycles. Talk to the team before you buy, so the hoist matches the actual job — start with our <a href="/business/lifters">Industrial Lifting, Material Handling and Rigging Solutions</a> division, or use the Call and WhatsApp buttons on this page.' },
     ],
   },
+  {
+    slug: 'turnkey-construction-vs-separate-contractors',
+    title: 'Turnkey Construction vs Separate Contractors: Which Is Right for Your Project?',
+    metaTitle: 'Turnkey Construction vs Separate Contractors: Which Is Right for Your Project? | Essar Sons Group',
+    excerpt: 'One company end-to-end, or separate contractors for each trade? How coordination, accountability and cost actually compare.',
+    description: "Turnkey construction or hiring contractors separately — which actually saves time, cost, and headaches on your build? A practical comparison of coordination, accountability, and cost, from Essar Sons Group's construction division.",
+    publishedDate: '2026-12-08',
+    keywords: [
+      'turnkey construction company Mumbai',
+      'turnkey vs contractor construction',
+      'how to choose a construction contractor',
+      'construction project management India',
+      'commercial construction contractor Mumbai',
+      'single point of contact construction company',
+      'turnkey construction cost India',
+    ],
+    cta: {
+      headline: 'Planning a build? Talk to our Construction team.',
+      text: 'One point of accountability, from structure through glazing and finishing.',
+      links: [{ href: '/business/constructions', label: 'Construction' }],
+    },
+    content: [
+      { type: 'p', text: "Every construction project eventually hits the same fork in the road: hire one company to run the whole job end-to-end, or bring in separate contractors for each trade — civil, glazing, electrical, finishing — and coordinate them yourself. Both can work. Which one actually works for you depends less on budget alone and more on how much coordination risk you're willing to carry." },
+
+      { type: 'h2', text: 'The two approaches, side by side' },
+      { type: 'ul', items: [
+        '<strong>Turnkey construction</strong> — a single company takes responsibility for the entire project, from planning through execution and handover, coordinating every trade under one contract and one point of accountability.',
+        '<strong>Separate contractors (owner-managed)</strong> — you, or your own project manager, hire and coordinate each trade directly — civil contractor, glazing/aluminium vendor, electrical, plumbing, finishing — often chasing lower rates per trade but taking on the scheduling and handoff risk yourself.',
+      ] },
+
+      { type: 'h2', text: 'What actually drives the decision' },
+      { type: 'ul', items: [
+        "<strong>Number of interlocking trades</strong> — the more trades that need to hand off cleanly to each other (structure, glazing, aluminium, MEP, finishes), the faster coordination risk rises, and that's where turnkey earns its premium.",
+        '<strong>Your own project-management bandwidth</strong> — owner-managed contracting only works well when someone is actively tracking schedules, handoffs, and disputes between trades, day to day.',
+        '<strong>Accountability when something goes wrong</strong> — with turnkey, one company owns the outcome; with separate contractors, a defect can turn into a dispute over whose work actually caused it.',
+        "<strong>Timeline pressure</strong> — turnkey firms typically plan trade sequencing in advance, which tends to compress timelines versus coordinating each contractor's own schedule separately.",
+        '<strong>Budget predictability</strong> — a turnkey contract is usually one negotiated scope; owner-managed costs can creep as handoff gaps and change orders appear mid-project.',
+      ] },
+
+      { type: 'h2', text: 'What actually drives the price' },
+      { type: 'p', text: 'Relative order, lower to higher, for a comparable project scope:' },
+      { type: 'table',
+        headers: ['Approach', 'Typically suits', 'Relative cost'],
+        rows: [
+          ['Separate contractors, owner-managed', 'Simple scope, in-house project management available', '₹ to ₹₹'],
+          ['Turnkey, standard scope', 'Most commercial & residential builds', '₹₹ to ₹₹₹'],
+          ['Turnkey, complex or fast-track scope', 'Multiple trades, tight deadlines, large sites', '₹₹₹ to ₹₹₹₹'],
+        ] },
+
+      { type: 'h2', text: 'How to choose' },
+      { type: 'ul', items: [
+        '<strong>Single, straightforward scope with real in-house project management</strong> → separate contractors can work, often at a lower headline cost.',
+        '<strong>Multiple interlocking trades on one site</strong> → turnkey reduces coordination risk.',
+        "<strong>A fixed deadline that genuinely can't slip</strong> → turnkey, since sequencing is planned by one team from the start.",
+        '<strong>One party accountable for defects after handover</strong> → turnkey.',
+        '<strong>Tight budget and genuine bandwidth to manage vendors directly</strong> → separate contractors, with a clear-eyed view of the coordination work it takes.',
+      ] },
+
+      { type: 'p', text: 'Essar Sons Group’s <a href="/business/constructions">Construction</a> division runs projects end-to-end — structural work through glazing, aluminium, and lifting equipment under one roof — giving clients a single point of accountability instead of several vendors to manage. Talk to the team about what your project actually needs before you decide, or use the Call and WhatsApp buttons on this page.' },
+    ],
+  },
+  {
+    slug: 'glass-wholesaler-vs-manufacturer',
+    title: 'Glass Wholesaler vs Manufacturer: Where Should You Buy Bulk Glass From?',
+    metaTitle: 'Glass Wholesaler vs Manufacturer: Where Should You Buy Bulk Glass From? | Essar Sons Group',
+    excerpt: 'Direct from the plant, or through a trading house? What really changes in cost, lead time and flexibility when you buy glass in bulk.',
+    description: "Buying glass in bulk for a project? A practical comparison of sourcing from a glass wholesaler versus a manufacturer directly — what actually changes in cost, lead time, and flexibility — from Essar Sons Group's glass imports & trading division.",
+    publishedDate: '2026-12-08',
+    keywords: [
+      'glass wholesale suppliers Mumbai',
+      'buy glass in bulk',
+      'glass trading company India',
+      'bulk glass price India',
+      'glass wholesaler vs manufacturer',
+      'glass supplier for contractors',
+      'float glass bulk buying guide',
+      'wholesale glass sheets India',
+    ],
+    cta: {
+      headline: 'Buying glass in bulk? Talk to our Glass Imports and Trading team.',
+      text: 'One flexible point of supply across glass types, thicknesses and brands.',
+      links: [{ href: '/business/glass-wholesale', label: 'Glass Imports and Trading' }],
+    },
+    content: [
+      { type: 'p', text: "Anyone sourcing glass for a real project — not a single window, but a whole building or a running order book — eventually hits the same question: go straight to a manufacturing plant, or buy through a wholesale trading house. Both get you glass. They don't get you the same order experience, and picking the wrong one for your situation costs you in lead time or flexibility, not just price." },
+
+      { type: 'h2', text: 'The two sourcing routes, side by side' },
+      { type: 'ul', items: [
+        "<strong>Buying direct from a manufacturer</strong> — ordering straight from a production plant. Can be competitive on price at large, single-spec committed volumes, but usually means longer lead times tied to the plant's own production runs, higher minimum order quantities, and one source with no backup if that plant has a delay or quality issue.",
+        '<strong>Buying through a glass wholesaler / trading house</strong> — a trading partner that sources and stocks glass across multiple manufacturers and specs, and sells it on in the quantities buyers actually need. Usually faster to fulfil from existing stock, more flexible on mixed specs and smaller or urgent orders, and backed by more than one supplier relationship.',
+      ] },
+
+      { type: 'h2', text: 'What actually drives the decision' },
+      { type: 'ul', items: [
+        '<strong>Order volume and spec mix</strong> — one very large order of a single glass type and thickness suits a direct manufacturer order; a project needing several types, thicknesses, or brands under one supply chain suits a wholesaler.',
+        "<strong>Lead time and urgency</strong> — a manufacturer's lead time runs on its own production schedule; a wholesaler can often ship from stock already on hand.",
+        "<strong>Minimum order quantity</strong> — manufacturers typically set MOQs around what's efficient for a production run; wholesalers can usually break that down into smaller quantities.",
+        '<strong>Supply risk</strong> — a single manufacturer relationship has no backup if that plant is delayed or short on stock; a wholesaler sourcing from multiple suppliers can usually substitute or reroute.',
+        "<strong>Price at scale</strong> — for a very large, single-spec, long-lead-time order, direct-from-plant pricing can beat a trader's margin; for anything short of that scale, a wholesaler is often competitive once logistics and flexibility are factored in.",
+      ] },
+
+      { type: 'h2', text: 'Where each one typically fits' },
+      { type: 'p', text: 'Relative order, for a comparable order size and spec:' },
+      { type: 'table',
+        headers: ['Sourcing route', 'Typically best for', 'Relative cost'],
+        rows: [
+          ['Direct from manufacturer', 'Very large, single-spec, long-lead-time orders', '₹ to ₹₹ (at scale)'],
+          ['Wholesaler / trading house', 'Mixed-spec, mid-size, or time-sensitive orders', '₹₹'],
+        ] },
+
+      { type: 'h2', text: 'How to choose' },
+      { type: 'ul', items: [
+        '<strong>One very large, single-spec order with time for a production lead time</strong> → direct from a manufacturer can work.',
+        '<strong>Several glass types, thicknesses, or brands under one supply relationship</strong> → a wholesaler.',
+        '<strong>A tight or shifting timeline</strong> → a wholesaler sourcing from existing stock, rather than waiting on a production run.',
+        '<strong>Ongoing or repeat orders across multiple projects</strong> → a trading partner who can flex order size without a new MOQ negotiation each time.',
+        "<strong>First time buying glass in bulk</strong> → a wholesaler who can advise across product lines, rather than a single plant's fixed range.",
+      ] },
+
+      { type: 'p', text: 'Essar Sons Group’s <a href="/business/glass-wholesale">Glass Imports and Trading</a> division sources and stocks glass across multiple types, thicknesses, and brands, giving contractors, fabricators, and retailers one flexible point of supply instead of several plant relationships to manage. For a quote matched to your actual order size and timeline, reach out directly, or use the Call and WhatsApp buttons on this page.' },
+    ],
+  },
+  {
+    slug: 'glass-partitions-vs-drywall-partitions',
+    title: 'Glass Partitions vs Drywall Partitions: Which Is Better for Your Office Fit-Out?',
+    metaTitle: 'Glass Partitions vs Drywall Partitions: Which Is Better for Your Office? | Essar Sons Group',
+    excerpt: 'Glass or gypsum for your new cabins and meeting rooms? How the two compare on sound, light, cost and flexibility.',
+    description: "Fitting out an office? A practical comparison of glass partitions and drywall (gypsum) partitions — acoustics, cost, flexibility, and look — from Essar Sons Group's facade and fenestration division.",
+    publishedDate: '2026-12-08',
+    keywords: [
+      'glass partition vs drywall partition',
+      'office partition walls India',
+      'glass partition cost India',
+      'demountable glass partitions',
+      'acoustic glass partition office',
+      'gypsum partition wall cost',
+      'glass partition for office Mumbai',
+      'movable office partitions India',
+    ],
+    cta: {
+      headline: 'Fitting out an office? Talk to our Facade and Fenestration team.',
+      text: 'We’ll help match the right partition system to your layout, acoustics and timeline.',
+      links: [{ href: '/business/windoors', label: 'Facade and Fenestration' }],
+    },
+    content: [
+      { type: 'p', text: "Almost every office fit-out or renovation runs into the same question once the floor plan is set: wall off the new cabins and meeting rooms with glass, or with drywall (gypsum)? Both create a private space. They behave very differently once people are actually sitting in it — on sound, light, cost, and how easily the layout can change later. Here's what actually separates the two, and how to pick between them." },
+
+      { type: 'h2', text: 'The main options, side by side' },
+      { type: 'ul', items: [
+        '<strong>Glass partitions</strong> — framed or frameless glass walls, usually in toughened or laminated glass, with or without a frosted/printed privacy film. Keep sightlines and daylight travelling across the floor, and give the space a modern, open feel.',
+        '<strong>Drywall / gypsum partitions</strong> — plasterboard fixed to a metal stud frame, then painted or finished. Fully opaque, familiar to every contractor, and the cavity inside the wall can carry electrical, data, and plumbing runs out of sight.',
+        '<strong>Demountable glass partition systems</strong> — a framed glass system engineered to be unbolted and relocated without demolition when the layout changes, rather than a one-time fixed wall.',
+      ] },
+
+      { type: 'h2', text: 'What actually drives the decision' },
+      { type: 'ul', items: [
+        '<strong>Acoustics</strong> — drywall with proper insulation blocks sound well by default; glass needs acoustic-rated or laminated/double glazing plus sealed doors and frames to match it, which changes the spec and the cost.',
+        '<strong>Light and openness</strong> — glass keeps daylight and sightlines moving through the floor plan; drywall fully separates each zone visually, which some teams want for focus rooms or leadership offices.',
+        '<strong>Reconfiguration plans</strong> — a demountable glass system can be moved and reused when the layout changes; a standard drywall partition is usually demolished and rebuilt.',
+        '<strong>Services inside the wall</strong> — drywall cavities hide conduit, data cabling, and plumbing; glass partitions need those runs routed through the floor, ceiling, or skirting instead.',
+        "<strong>Lease term</strong> — in a leased office that may be vacated or redesigned, a demountable glass system retains reuse value that a built-and-finished drywall wall doesn't.",
+        '<strong>Brand and look</strong> — glass (clear, frosted, or printed) suits a transparent, modern office identity; drywall suits a more traditional, fully private layout.',
+      ] },
+
+      { type: 'h2', text: 'Where each one typically fits on cost' },
+      { type: 'p', text: 'Relative order, for a comparable partition length and standard finish:' },
+      { type: 'table',
+        headers: ['Partition type', 'Typically best for', 'Relative cost'],
+        rows: [
+          ['Standard drywall / gypsum', 'Budget-first fit-outs, fixed layouts, service-heavy walls', '₹'],
+          ['Framed glass partition', 'Open-plan cabins & meeting rooms needing light and sightlines', '₹₹'],
+          ['Frameless / acoustic-rated glass', 'Premium fit-outs where both look and sound privacy matter', '₹₹₹'],
+          ['Demountable glass partition system', 'Leased offices expecting future reconfiguration', '₹₹₹₹ (reusable across moves)'],
+        ] },
+
+      { type: 'h2', text: 'How to choose' },
+      { type: 'ul', items: [
+        '<strong>Maximum sound privacy at the lowest cost</strong> (meeting rooms, HR cabins, focus rooms) → drywall, or glass specified with proper acoustic ratings if openness still matters.',
+        '<strong>An open, modern floor plan with daylight travelling through it</strong> → glass partitions, framed or frameless depending on budget.',
+        "<strong>Leased office where the layout may change in a year or two</strong> → a demountable glass partition system, so the fit-out cost isn't lost on the next move.",
+        '<strong>Services need to be hidden inside the wall</strong> → drywall, or pair glass partitions with a drywall service wall where runs are needed.',
+        '<strong>Fixed layout, budget is the main driver</strong> → standard drywall.',
+      ] },
+
+      { type: 'p', text: 'Essar Sons Group’s <a href="/business/windoors">Facade and Fenestration</a> division designs, fabricates, and installs glass and drywall-compatible partition systems for offices and commercial fit-outs, and can help match the right system to your layout, acoustics, and timeline before you commit to a quote. Reach out directly, or use the Call and WhatsApp buttons on this page.' },
+    ],
+  },
+  {
+    slug: 'glass-railing-types-and-price-guide',
+    title: 'Glass Railings for Balconies and Staircases: Types and Price Guide',
+    metaTitle: 'Glass Railing Types and Price Guide for Balconies & Staircases | Essar Sons Group',
+    excerpt: 'Framed, semi-frameless, spigot-mounted or side-fixed? What each glass railing system is, what drives the price, and how to choose.',
+    description: "Framed, frameless, or spigot-mounted? A practical guide to glass railing types, what actually drives the price, and how to choose the right system for your balcony, staircase, or terrace — from Essar Sons Group's architectural glass division.",
+    publishedDate: '2026-12-08',
+    keywords: [
+      'glass railing price India',
+      'frameless glass railing cost',
+      'glass balustrade for balcony',
+      'staircase glass railing design',
+      'spigot glass railing',
+      'terrace glass railing India',
+      'glass railing Mumbai',
+    ],
+    cta: {
+      headline: 'Planning a glass railing? Talk to our Architectural Glass team.',
+      text: 'Framed, frameless and side-mounted systems, matched to your site and budget.',
+      links: [{ href: '/business/architectural-glass', label: 'Architectural Glass Solutions' }],
+    },
+    content: [
+      { type: 'p', text: "Balcony railings, staircase balustrades, and terrace parapets are one of the most visible places glass shows up in a building — and one of the easiest to get wrong. Framed, frameless, spigot-mounted, side-fixed: each system looks different, costs differently, and suits different situations. Here's what each one actually is, what drives the price, and how to pick the right one for your space." },
+
+      { type: 'h2', text: 'The main types, side by side' },
+      { type: 'ul', items: [
+        '<strong>Framed glass railing</strong> — glass panels held inside a full metal frame (top rail and bottom channel, sometimes side posts too). The most economical and forgiving option, and the easiest to repair if a panel is damaged.',
+        '<strong>Semi-frameless railing</strong> — glass held by a base channel or shoe only, usually with a slim top handrail and no visible side framing. A middle ground between cost and a cleaner look.',
+        '<strong>Frameless (spigot-mounted) railing</strong> — glass held purely by individual stainless steel spigots or clamps at the base, with no visible frame at all. The cleanest, most transparent look, and the most expensive to engineer and install.',
+        "<strong>Side-mounted (fascia-fixed) railing</strong> — glass held by brackets fixed to the side of a slab or fascia rather than the top surface, often used where there's no room for a base-mounted system or where the floor finish shouldn't be interrupted.",
+      ] },
+
+      { type: 'h2', text: 'What actually drives the price' },
+      { type: 'ul', items: [
+        '<strong>Glass type and thickness</strong> — toughened glass is standard; toughened laminated glass costs more but is far safer for railings at height, since it stays in place even if a pane cracks.',
+        '<strong>Mounting system</strong> — frameless spigot or side-mounted systems need precision-engineered stainless steel hardware and more structural calculation than a simple framed channel, which shows up in the price.',
+        '<strong>Handrail</strong> — a stainless steel or aluminium top handrail adds cost over an all-glass, handrail-free design, and is often required by code at height.',
+        '<strong>Height and wind load</strong> — taller railings and more exposed sites (upper floors, open terraces) need thicker glass and heavier-duty fittings to meet load requirements.',
+        '<strong>Hardware finish and grade</strong> — stainless steel grade and finish affect both cost and how well the hardware holds up outdoors, especially near the coast.',
+      ] },
+
+      { type: 'h2', text: 'Where each one typically fits' },
+      { type: 'p', text: 'Relative order, cheapest to most expensive, for a comparable railing length:' },
+      { type: 'table',
+        headers: ['System', 'Typically best for', 'Relative cost'],
+        rows: [
+          ['Framed railing', 'Budget balconies, utility areas, quick installs', '₹'],
+          ['Semi-frameless railing', 'Most residential balconies & staircases', '₹₹'],
+          ['Side-mounted (fascia-fixed)', 'Tight floor space, uninterrupted flooring', '₹₹₹'],
+          ['Frameless (spigot-mounted)', 'Premium facades, high-end staircases, terraces', '₹₹₹₹'],
+        ] },
+
+      { type: 'h2', text: 'How to choose' },
+      { type: 'ul', items: [
+        '<strong>Budget balcony or a quick replacement</strong> → framed railing with standard toughened glass.',
+        '<strong>A clean look without a premium spend</strong> → semi-frameless with a slim handrail.',
+        '<strong>Terrace, pool deck, or any railing at real height</strong> → toughened laminated glass and a handrail, regardless of framing style, and confirm load requirements for your site.',
+        '<strong>High-end staircase or facade where appearance matters most</strong> → frameless spigot-mounted system.',
+        '<strong>Coastal site or heavy weather exposure</strong> → ask about stainless steel grade for the hardware before you commit.',
+      ] },
+
+      { type: 'p', text: 'Essar Sons Group’s <a href="/business/architectural-glass">Architectural Glass Solutions</a> division designs, fabricates, and installs glass railing and balustrade systems — framed, frameless, and side-mounted — for homes, offices, and public buildings, including safety-rated systems for height and open terraces. For a system matched to your site and budget, reach out directly, or use the Call and WhatsApp buttons on this page.' },
+    ],
+  },
+  {
+    slug: 'wire-rope-hoist-vs-chain-hoist',
+    title: 'Wire Rope Hoist vs Chain Hoist: Which One Should You Use?',
+    metaTitle: 'Wire Rope Hoist vs Chain Hoist: Which One Should You Use? | Essar Sons Group',
+    excerpt: 'Past light, occasional loads, which hoist is actually built for the job? Capacity, lift height, speed and duty cycle compared.',
+    description: "Lifting heavier loads or working at greater height? A practical comparison of wire rope hoists and chain hoists — capacity, speed, duty cycle, and cost — from Essar Sons Group's lifting equipment division.",
+    publishedDate: '2026-12-08',
+    keywords: [
+      'wire rope hoist vs chain hoist',
+      'electric wire rope hoist India',
+      'EOT crane hoist types',
+      'overhead crane hoist supplier Mumbai',
+      'wire rope hoist price India',
+      'industrial hoist buying guide',
+      'lifting equipment supplier Mumbai',
+    ],
+    cta: {
+      headline: 'Chain or wire rope? Talk to our Industrial Lifting team.',
+      text: 'Hoists matched to the real capacity, height and duty cycle of the job.',
+      links: [{ href: '/business/lifters', label: 'Industrial Lifting & Material Handling' }],
+    },
+    content: [
+      { type: 'p', text: "Once a lifting job goes beyond light, occasional loads, the question stops being \"manual or electric chain hoist\" and becomes something bigger: chain hoist or wire rope hoist? They look like they do the same job — both lift and lower a load on a powered drum or chain — but past a certain capacity and lift height, only one of them is really built for the work. Here's what separates them, and how to land on the right one." },
+
+      { type: 'h2', text: 'The two systems, side by side' },
+      { type: 'ul', items: [
+        '<strong>Chain hoist (electric or manual)</strong> — lifts using a load chain running over a pocketed wheel. Compact, simple, and cost-effective for low-to-medium capacities and shorter lift heights — the standard choice on workshop floors and most construction sites.',
+        '<strong>Wire rope hoist</strong> — lifts using a steel wire rope winding onto a drum. Built for heavier capacities, faster lifting speeds, and much greater lift heights, and is the standard on overhead (EOT) cranes, large warehouses, and continuous industrial duty.',
+      ] },
+
+      { type: 'h2', text: 'What actually drives the decision' },
+      { type: 'ul', items: [
+        '<strong>Load capacity</strong> — chain hoists cover light-to-medium loads well; once requirements move into heavier tonnage, wire rope hoists are built for that range with less strain on the mechanism.',
+        "<strong>Lift height</strong> — a chain's own weight limits how far it can practically lift; wire rope spools onto a drum and handles tall lifts — multi-storey warehouses, large sheds — far more efficiently.",
+        '<strong>Lifting speed</strong> — wire rope hoists generally lift and lower faster, which matters on a production line or a site moving material continuously through the day.',
+        '<strong>Duty cycle</strong> — occasional or intermittent lifts suit a chain hoist well; near-continuous, high-cycle operation is where wire rope hoists are designed to hold up over time.',
+        '<strong>Headroom and mounting</strong> — chain hoists are compact and suit tighter headroom; wire rope hoists and their drums need more space but pay it back in capacity and speed.',
+        '<strong>Maintenance</strong> — chain hoists are simpler to inspect and maintain in-house; wire rope systems need more regular rope inspection and more specialised upkeep as duty and capacity rise.',
+      ] },
+
+      { type: 'h2', text: 'Where each one typically fits' },
+      { type: 'p', text: 'Relative order, for a comparable capacity range:' },
+      { type: 'table',
+        headers: ['Hoist type', 'Typically best for', 'Relative cost'],
+        rows: [
+          ['Manual / hand chain hoist', 'Light, occasional lifts, no power on site', '₹'],
+          ['Electric chain hoist', 'Workshop & construction-site lifting, low-to-medium capacity', '₹₹'],
+          ['Electric wire rope hoist', 'Heavy capacity, tall lifts, continuous industrial duty', '₹₹₹ to ₹₹₹₹'],
+        ] },
+
+      { type: 'h2', text: 'How to choose' },
+      { type: 'ul', items: [
+        '<strong>Light, occasional lifts in a workshop or on site</strong> → an electric or manual chain hoist.',
+        '<strong>Heavier loads, past what a chain hoist is rated for</strong> → a wire rope hoist.',
+        '<strong>Tall warehouse, shed, or multi-storey lift height</strong> → wire rope, since a long chain becomes impractical past a certain height.',
+        '<strong>Near-continuous use on a production or material-handling floor</strong> → a wire rope hoist built for that duty cycle.',
+        '<strong>Tight headroom or no fixed power</strong> → a compact manual or electric chain hoist.',
+        '<strong>Not sure what the job needs</strong> → get the load, lift height, and cycle frequency confirmed before choosing either.',
+      ] },
+
+      { type: 'p', text: 'Essar Sons Group’s <a href="/business/lifters">Industrial Lifting, Material Handling and Rigging Solutions</a> division supplies, installs, and maintains both chain and wire rope hoists — including overhead crane systems — matched to the actual capacity, height, and duty cycle of the job, not just the lowest quote. Talk to the team before you commit, or use the Call and WhatsApp buttons on this page. You may also find our guide to <a href="/blog/best-chain-hoist-for-lifting">choosing the best chain hoist</a> useful.' },
+    ],
+  },
 ];
