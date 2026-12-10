@@ -355,7 +355,7 @@ module.exports = [
     ],
     cta: {
       headline: 'Buying glass in bulk? Talk to our Glass Imports and Trading team.',
-      text: 'Saint-Gobain, Modiguard and Sapphire glass, across types and thicknesses, from one flexible point of supply.',
+      text: 'Saint-Gobain, Asahi, Gold Plus and Gujarat Guardian glass, from stock in 2–3 days, at close to company prices.',
       links: [{ href: '/business/glass-wholesale', label: 'Glass Imports and Trading' }],
     },
     content: [
@@ -376,13 +376,21 @@ module.exports = [
         "<strong>Price at scale</strong> — for a very large, single-spec, long-lead-time order, direct-from-plant pricing can beat a trader's margin; for anything short of that scale, a wholesaler is often competitive once logistics and flexibility are factored in.",
       ] },
 
+      { type: 'h2', text: 'What this looks like with us' },
+      { type: 'ul', items: [
+        '<strong>Brands</strong> — Saint-Gobain, Asahi, Gold Plus and Gujarat Guardian, so one order can cover several specs.',
+        '<strong>Lead time</strong> — 2 to 3 days for glass we have in stock; 4 to 10 days when it has to be procured, depending on the manufacturer and which plant holds the material.',
+        '<strong>Minimum order</strong> — bulk orders start at around 5 tonnes.',
+        '<strong>Price</strong> — we quote ex-warehouse at close to the manufacturer’s own price, with a very small margin, so buying through us rarely costs more than going to the plant directly.',
+      ] },
+
       { type: 'h2', text: 'Where each one typically fits' },
       { type: 'p', text: 'Relative order, for a comparable order size and spec:' },
       { type: 'table',
         headers: ['Sourcing route', 'Typically best for', 'Relative cost'],
         rows: [
           ['Direct from manufacturer', 'Very large, single-spec, long-lead-time orders', '₹ to ₹₹ (at scale)'],
-          ['Wholesaler / trading house', 'Mixed-spec, mid-size, or time-sensitive orders', '₹₹'],
+          ['Wholesaler / trading house', 'Mixed-spec, mid-size, or time-sensitive orders', '₹ to ₹₹ (close to company price at a good trader)'],
         ] },
 
       { type: 'h2', text: 'How to choose' },
@@ -394,7 +402,7 @@ module.exports = [
         "<strong>First time buying glass in bulk</strong> → a wholesaler who can advise across product lines, rather than a single plant's fixed range.",
       ] },
 
-      { type: 'p', text: 'Essar Sons Group’s <a href="/business/glass-wholesale">Glass Imports and Trading</a> division sources and stocks glass across multiple types, thicknesses, and brands — including Saint-Gobain, Modiguard and Sapphire — giving contractors, fabricators, and retailers one flexible point of supply instead of several plant relationships to manage. For a quote matched to your actual order size and timeline, reach out directly, or use the Call and WhatsApp buttons on this page.' },
+      { type: 'p', text: 'Essar Sons Group’s <a href="/business/glass-wholesale">Glass Imports and Trading</a> division sources and stocks glass across multiple types, thicknesses, and brands — including Saint-Gobain, Asahi, Gold Plus and Gujarat Guardian — giving contractors, fabricators, and retailers one flexible point of supply instead of several plant relationships to manage. For a quote matched to your actual order size and timeline, reach out directly, or use the Call and WhatsApp buttons on this page.' },
     ],
   },
   {
@@ -416,7 +424,7 @@ module.exports = [
     ],
     cta: {
       headline: 'Fitting out an office? Talk to our Facade and Fenestration team.',
-      text: 'We’ll help match the right partition system to your layout, acoustics and timeline.',
+      text: 'Framed and frameless glass partitions, designed, fabricated and installed for your fit-out.',
       links: [{ href: '/business/windoors', label: 'Facade and Fenestration' }],
     },
     content: [
@@ -459,7 +467,7 @@ module.exports = [
         '<strong>Fixed layout, budget is the main driver</strong> → standard drywall.',
       ] },
 
-      { type: 'p', text: 'Essar Sons Group’s <a href="/business/windoors">Facade and Fenestration</a> division designs, fabricates, and installs glass and drywall-compatible partition systems for offices and commercial fit-outs, and can help match the right system to your layout, acoustics, and timeline before you commit to a quote. Reach out directly, or use the Call and WhatsApp buttons on this page.' },
+      { type: 'p', text: 'Essar Sons Group’s <a href="/business/windoors">Facade and Fenestration</a> division designs, fabricates, and installs glass partition systems for offices and commercial fit-outs, and can help you decide where glass makes sense in your layout — and where a drywall wall from your fit-out contractor would serve better — before you commit to a quote. Reach out directly, or use the Call and WhatsApp buttons on this page.' },
     ],
   },
   {
@@ -520,8 +528,10 @@ module.exports = [
         '<strong>A clean look without a premium spend</strong> → semi-frameless with a slim handrail.',
         '<strong>Terrace, pool deck, or any railing at real height</strong> → toughened laminated glass and a handrail, regardless of framing style, and confirm load requirements for your site.',
         '<strong>High-end staircase or facade where appearance matters most</strong> → frameless spigot-mounted system.',
-        '<strong>Coastal site or heavy weather exposure</strong> → ask about stainless steel grade for the hardware before you commit.',
+        '<strong>Coastal site or heavy weather exposure</strong> → talk to us about the hardware finish and upkeep before you commit.',
       ] },
+
+      { type: 'p', text: 'For reference, our standard railing specification is 12 mm toughened glass with SS 304 stainless steel hardware, with toughened laminated glass and a handrail for railings at height.' },
 
       { type: 'p', text: 'Essar Sons Group’s <a href="/business/architectural-glass">Architectural Glass Solutions</a> division designs, fabricates, and installs glass railing and balustrade systems — framed, frameless, and side-mounted — for homes, offices, and public buildings, including safety-rated systems for height and open terraces. For a system matched to your site and budget, reach out directly, or use the Call and WhatsApp buttons on this page.' },
     ],
@@ -544,7 +554,7 @@ module.exports = [
     ],
     cta: {
       headline: 'Chain or wire rope? Talk to our Industrial Lifting team.',
-      text: 'Hoists matched to the real capacity, height and duty cycle of the job.',
+      text: 'Chain hoists up to 20 tonnes and wire rope hoists up to 10 tonnes, matched to the job.',
       links: [{ href: '/business/lifters', label: 'Industrial Lifting & Material Handling' }],
     },
     content: [
@@ -558,35 +568,36 @@ module.exports = [
 
       { type: 'h2', text: 'What actually drives the decision' },
       { type: 'ul', items: [
-        '<strong>Load capacity</strong> — chain hoists cover light-to-medium loads well; once requirements move into heavier tonnage, wire rope hoists are built for that range with less strain on the mechanism.',
-        "<strong>Lift height</strong> — a chain's own weight limits how far it can practically lift; wire rope spools onto a drum and handles tall lifts — multi-storey warehouses, large sheds — far more efficiently.",
+        '<strong>Load capacity</strong> — capacity alone rarely decides it. In the range we supply, manual chain hoists go from 1 to 20 tonnes, electric chain hoists from 1 to 10 tonnes, and wire rope hoists from 1 to 10 tonnes, so both types cover most jobs on weight alone.',
+        "<strong>Lift height</strong> — this is usually the deciding factor. Chain hoists suit lower lifting heights and are not a good fit above about 9 metres; wire rope spools onto a drum and handles tall lifts — multi-storey warehouses, large sheds — far more efficiently.",
         '<strong>Lifting speed</strong> — wire rope hoists generally lift and lower faster, which matters on a production line or a site moving material continuously through the day.',
         '<strong>Duty cycle</strong> — occasional or intermittent lifts suit a chain hoist well; near-continuous, high-cycle operation is where wire rope hoists are designed to hold up over time.',
-        '<strong>Headroom and mounting</strong> — chain hoists are compact and suit tighter headroom; wire rope hoists and their drums need more space but pay it back in capacity and speed.',
+        '<strong>Precision</strong> — chain hoists lift more slowly but give finer control when positioning a load, which helps in workshops and assembly work.',
+        '<strong>Headroom and mounting</strong> — chain hoists are compact and suit tighter headroom; wire rope hoists and their drums need more space but pay it back in speed and lift height.',
         '<strong>Maintenance</strong> — chain hoists are simpler to inspect and maintain in-house; wire rope systems need more regular rope inspection and more specialised upkeep as duty and capacity rise.',
       ] },
 
       { type: 'h2', text: 'Where each one typically fits' },
-      { type: 'p', text: 'Relative order, for a comparable capacity range:' },
+      { type: 'p', text: 'Indicative price ranges for the hoists we supply. The final price depends on capacity, lift height and model.' },
       { type: 'table',
-        headers: ['Hoist type', 'Typically best for', 'Relative cost'],
+        headers: ['Hoist type', 'Capacity range', 'Typically best for', 'Indicative price'],
         rows: [
-          ['Manual / hand chain hoist', 'Light, occasional lifts, no power on site', '₹'],
-          ['Electric chain hoist', 'Workshop & construction-site lifting, low-to-medium capacity', '₹₹'],
-          ['Electric wire rope hoist', 'Heavy capacity, tall lifts, continuous industrial duty', '₹₹₹ to ₹₹₹₹'],
+          ['Manual chain hoist', '1 – 20 tonnes', 'Occasional lifts, no power on site', '₹3,000 – ₹45,000'],
+          ['Electric chain hoist', '1 – 10 tonnes', 'Lower lift heights, precise positioning', '₹25,000 – ₹1,95,000'],
+          ['Electric wire rope hoist', '1 – 10 tonnes', 'Tall lifts, faster speeds, continuous duty', '₹6,000 – ₹1,75,000'],
         ] },
 
       { type: 'h2', text: 'How to choose' },
       { type: 'ul', items: [
         '<strong>Light, occasional lifts in a workshop or on site</strong> → an electric or manual chain hoist.',
-        '<strong>Heavier loads, past what a chain hoist is rated for</strong> → a wire rope hoist.',
-        '<strong>Tall warehouse, shed, or multi-storey lift height</strong> → wire rope, since a long chain becomes impractical past a certain height.',
+        '<strong>Very heavy but occasional lifts, up to 20 tonnes, without power</strong> → a manual chain hoist.',
+        '<strong>Lift height above about 9 metres</strong> → wire rope, since a long chain becomes impractical past that height.',
         '<strong>Near-continuous use on a production or material-handling floor</strong> → a wire rope hoist built for that duty cycle.',
         '<strong>Tight headroom or no fixed power</strong> → a compact manual or electric chain hoist.',
         '<strong>Not sure what the job needs</strong> → get the load, lift height, and cycle frequency confirmed before choosing either.',
       ] },
 
-      { type: 'p', text: 'Essar Sons Group’s <a href="/business/lifters">Industrial Lifting, Material Handling and Rigging Solutions</a> division supplies, installs, and maintains both chain and wire rope hoists — including overhead crane systems — matched to the actual capacity, height, and duty cycle of the job, not just the lowest quote. Talk to the team before you commit, or use the Call and WhatsApp buttons on this page. You may also find our guide to <a href="/blog/best-chain-hoist-for-lifting">choosing the best chain hoist</a> useful.' },
+      { type: 'p', text: 'Essar Sons Group’s <a href="/business/lifters">Industrial Lifting, Material Handling and Rigging Solutions</a> division supplies both chain and wire rope hoists, as well as overhead (EOT) crane systems, matched to the actual capacity, height, and duty cycle of the job, not just the lowest quote. Talk to the team before you commit, or use the Call and WhatsApp buttons on this page. You may also find our guide to <a href="/blog/best-chain-hoist-for-lifting">choosing the best chain hoist</a> useful.' },
     ],
   },
 ];
