@@ -271,7 +271,7 @@ module.exports = [
         'Skipping load testing or certification to save a little upfront.',
       ] },
 
-      { type: 'p', text: 'Essar Sons Group’s lifting equipment division supplies, installs, and maintains hoists for construction and industrial clients across capacity ranges and duty cycles. Talk to the team before you buy, so the hoist matches the actual job — start with our <a href="/business/lifters">Industrial Lifting, Material Handling and Rigging Solutions</a> division, or use the Call and WhatsApp buttons on this page.' },
+      { type: 'p', text: 'Essar Sons Group’s lifting equipment division supplies manual and electric chain hoists, wire rope hoists and overhead (EOT) crane systems for construction and industrial clients, across capacity ranges and duty cycles. Talk to the team before you buy, so the hoist matches the actual job — start with our <a href="/business/lifters">Industrial Lifting, Material Handling and Rigging Solutions</a> division, or use the Call and WhatsApp buttons on this page.' },
     ],
   },
   {
