@@ -19,6 +19,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const resend = new Resend(process.env.RESEND_API_KEY);
 const ENQUIRY_FROM_EMAIL = 'noreply@essarsons.com';
+// Every enquiry (contact form and quick quote) goes to this one inbox.
+const SALES_EMAIL = 'sales@essarsons.in';
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(process.cwd(), 'views'));
@@ -190,7 +192,7 @@ app.post('/api/enquiry', async (req, res) => {
   try {
     await resend.emails.send({
       from: ENQUIRY_FROM_EMAIL,
-      to: process.env.NOTIFY_EMAIL,
+      to: SALES_EMAIL,
       subject: `New enquiry from ${entry.name} — ${entry.division}`,
       html: `
         <p><strong>Name:</strong> ${entry.name}</p>
@@ -247,15 +249,12 @@ app.post('/api/quick-quote', express.json({ limit: '7mb' }), async (req, res) =>
   const prettyPhone = '+' + phone;
   console.log('New quick quote:', { need: route.label, team: route.team, industry, location, phone: prettyPhone, page, file: !!attachments });
 
-  const to = [route.email];
-  const cc = process.env.NOTIFY_EMAIL && process.env.NOTIFY_EMAIL !== route.email ? [process.env.NOTIFY_EMAIL] : undefined;
 
   try {
     const { error } = await resend.emails.send({
       from: ENQUIRY_FROM_EMAIL,
-      to,
-      cc,
-      subject: `Quick quote: ${route.label} — ${location}`,
+      to: SALES_EMAIL,
+      subject: `Quick quote [${route.team}]: ${route.label} — ${location}`,
       attachments,
       html: `
         <h2 style="margin:0 0 12px">New quick quote for ${escapeHtml(route.team)}</h2>

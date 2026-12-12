@@ -1,7 +1,8 @@
-// "Get a Quick Quote" — what a visitor can ask for, and which sales team gets it.
-// Each option points at a unit in contactUnits.js; the enquiry email goes to that
-// unit's sales inbox, with a copy to NOTIFY_EMAIL so nothing is missed.
-// To send a category somewhere else, change its `unit` (or set `email` directly).
+// "Get a Quick Quote" — what a visitor can ask for, and which team it is for.
+// All enquiries are emailed to sales@essarsons.in (see SALES_EMAIL in server.js);
+// the team name goes in the subject line. Each option points at a unit in
+// contactUnits.js, whose phone number is used for the WhatsApp button shown
+// after the form is sent.
 const contactUnits = require('./contactUnits');
 
 const unitByDivision = Object.fromEntries(contactUnits.map((u) => [u.division, u]));
