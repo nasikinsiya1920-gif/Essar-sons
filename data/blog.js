@@ -271,7 +271,7 @@ module.exports = [
         'Skipping load testing or certification to save a little upfront.',
       ] },
 
-      { type: 'p', text: 'Essar Sons Group’s lifting equipment division supplies manual and electric chain hoists, wire rope hoists and overhead (EOT) crane systems for construction and industrial clients, across capacity ranges and duty cycles. Talk to the team before you buy, so the hoist matches the actual job — start with our <a href="/business/lifters">Industrial Lifting, Material Handling and Rigging Solutions</a> division, or use the Call and WhatsApp buttons on this page.' },
+      { type: 'p', text: 'Essar Sons Group’s lifting equipment division supplies manual and electric chain hoists, wire rope hoists, winches and lifting tackle for construction and industrial clients, across capacity ranges and duty cycles. Talk to the team before you buy, so the hoist matches the actual job — start with our <a href="/business/lifters">Industrial Lifting, Material Handling and Rigging Solutions</a> division, or use the Call and WhatsApp buttons on this page.' },
     ],
   },
   {
@@ -546,8 +546,8 @@ module.exports = [
     keywords: [
       'wire rope hoist vs chain hoist',
       'electric wire rope hoist India',
-      'EOT crane hoist types',
-      'overhead crane hoist supplier Mumbai',
+      'electric hoist types',
+      'electric hoist supplier Mumbai',
       'wire rope hoist price India',
       'industrial hoist buying guide',
       'lifting equipment supplier Mumbai',
@@ -597,7 +597,7 @@ module.exports = [
         '<strong>Not sure what the job needs</strong> → get the load, lift height, and cycle frequency confirmed before choosing either.',
       ] },
 
-      { type: 'p', text: 'Essar Sons Group’s <a href="/business/lifters">Industrial Lifting, Material Handling and Rigging Solutions</a> division supplies both chain and wire rope hoists, as well as overhead (EOT) crane systems, matched to the actual capacity, height, and duty cycle of the job, not just the lowest quote. Talk to the team before you commit, or use the Call and WhatsApp buttons on this page. You may also find our guide to <a href="/blog/best-chain-hoist-for-lifting">choosing the best chain hoist</a> useful.' },
+      { type: 'p', text: 'Essar Sons Group’s <a href="/business/lifters">Industrial Lifting, Material Handling and Rigging Solutions</a> division supplies both chain and wire rope hoists, matched to the actual capacity, height, and duty cycle of the job, not just the lowest quote. Talk to the team before you commit, or use the Call and WhatsApp buttons on this page. You may also find our guide to <a href="/blog/best-chain-hoist-for-lifting">choosing the best chain hoist</a> useful.' },
     ],
   },
 ];
