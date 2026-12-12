@@ -1,0 +1,267 @@
+<%- include('partials/head', { title: title, description: description }) %>
+<%- include('partials/nav') %>
+<%- include('partials/breadcrumb', { crumb: firm.name }) %>
+
+<%
+  var contactName = (firm.contacts[0] || '').split(':')[0].trim();
+  var waNumber = contactPhone.length === 10 ? '91' + contactPhone : contactPhone;
+  var hasSpecs = sales.specs && sales.specs.rows && sales.specs.rows.length;
+  var hasProof = divisionProjects.length || sales.proof.testimonials.length || divisionClients.length;
+  var heroImg = (sales.gallery[0] && sales.gallery[0].src) || firm.heroImg;
+%>
+
+<main class="dv">
+  <!-- Hero: what we do + the one action we want -->
+  <section class="dv-hero" style="background-image: linear-gradient(100deg, rgba(14,42,59,0.94) 0%, rgba(14,42,59,0.78) 48%, rgba(14,42,59,0.35) 100%), url('<%= heroImg %>')">
+    <div class="container dv-hero-inner">
+      <span class="eyebrow eyebrow-light"><%= firm.name %> &middot; Essar Sons Group</span>
+      <h1 class="dv-h1"><%= h1 %></h1>
+      <p class="dv-lead"><%= sales.ctaSub %></p>
+      <div class="dv-hero-ctas">
+        <a href="#enquire" class="btn btn-primary dv-btn-lg" data-dv-cta="hero"><%= sales.cta %> &rarr;</a>
+        <% if (firm.tel) { %><a href="tel:<%= firm.tel %>" class="btn btn-outline-light dv-btn-lg" data-dv-call>Call <%= contactName || 'us' %></a><% } %>
+      </div>
+      <% if (firm.stats && firm.stats.length) { %>
+        <dl class="dv-stats">
+          <% firm.stats.forEach(function(s) { %><div><dd><%= s[1] %></dd><dt><%= s[0] %></dt></div><% }); %>
+        </dl>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- In-page navigation -->
+  <nav class="dv-subnav" aria-label="On this page">
+    <div class="container dv-subnav-inner">
+      <a href="#supply">What we supply</a>
+      <a href="#products">Products</a>
+      <a href="#industries">Industries</a>
+      <% if (hasSpecs) { %><a href="#specs">Specifications</a><% } %>
+      <a href="#photos">Photos</a>
+      <% if (hasProof) { %><a href="#proof">Our work</a><% } %>
+      <a href="#enquire" class="dv-subnav-cta"><%= sales.cta %></a>
+    </div>
+  </nav>
+
+  <!-- 1. What we supply -->
+  <section class="section dv-section" id="supply" data-reveal>
+    <div class="container dv-split">
+      <div>
+        <span class="eyebrow">What we supply</span>
+        <h2 class="h2"><%= sales.supply.headline %></h2>
+        <p class="dv-body"><%= sales.supply.body %></p>
+        <p class="dv-managed">Managed by <%= firm.managedBy %></p>
+      </div>
+      <ul class="dv-checks">
+        <% sales.supply.points.forEach(function(pt) { %><li><%= pt %></li><% }); %>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. Product categories -->
+  <section class="section band-gray dv-section" id="products" data-reveal>
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <span class="eyebrow">Product categories</span>
+          <h2 class="h2">What you can order.</h2>
+        </div>
+        <% if (sales.catalogue) { %><a href="<%= sales.catalogue.href %>" target="_blank" rel="noopener" class="text-link"><%= sales.catalogue.label %> &rarr;</a><% } %>
+      </div>
+      <div class="dv-products">
+        <% sales.products.forEach(function(p) { %>
+          <article class="dv-product <%= p.img ? 'has-img' : '' %>">
+            <% if (p.img) { %><div class="dv-product-img"><img src="<%= p.img %>" alt="<%= p.title %>" loading="lazy"></div><% } %>
+            <div class="dv-product-body">
+              <h3><%= p.title %></h3>
+              <p><%= p.desc %></p>
+              <a href="#enquire" class="dv-product-link" data-dv-product="<%= p.title %>">Ask for a quote &rarr;</a>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Applications and industries -->
+  <section class="section dv-section" id="industries" data-reveal>
+    <div class="container">
+      <span class="eyebrow">Applications &amp; industries</span>
+      <h2 class="h2">Who we work with.</h2>
+      <div class="dv-industries">
+        <% sales.industries.forEach(function(ind, i) { %>
+          <div class="dv-industry">
+            <span class="dv-industry-num"><%= (i + 1 < 10 ? '0' : '') + (i + 1) %></span>
+            <h3><%= ind.title %></h3>
+            <p><%= ind.desc %></p>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Technical specifications -->
+  <% if (hasSpecs) { %>
+    <section class="section band-gray dv-section" id="specs" data-reveal>
+      <div class="container">
+        <span class="eyebrow">Technical specifications</span>
+        <h2 class="h2"><%= sales.specs.headline %>.</h2>
+        <% [sales.specs].concat(sales.specs.secondary ? [sales.specs.secondary] : []).forEach(function(t, ti) { %>
+          <% if (ti > 0) { %><h3 class="dv-h3"><%= t.headline %></h3><% } %>
+          <div class="dv-table-wrap">
+            <table class="dv-table <%= t.columns ? '' : 'is-kv' %>">
+              <% if (t.columns) { %><thead><tr><% t.columns.forEach(function(c) { %><th scope="col"><%= c %></th><% }); %></tr></thead><% } %>
+              <tbody>
+                <% t.rows.forEach(function(r) { %>
+                  <tr><% r.forEach(function(cell, ci) { %><% if (ci === 0) { %><th scope="row"><%= cell %></th><% } else { %><td><%= cell %></td><% } %><% }); %></tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        <% }); %>
+        <% if (sales.specs.note) { %><p class="dv-note"><%= sales.specs.note %></p><% } %>
+      </div>
+    </section>
+  <% } %>
+
+  <!-- 5. Photographs -->
+  <section class="section dv-section" id="photos" data-reveal>
+    <div class="container">
+      <span class="eyebrow">Photographs</span>
+      <h2 class="h2">From our sites and stock.</h2>
+      <div class="dv-gallery dv-gallery-<%= Math.min(sales.gallery.length, 6) %>">
+        <% sales.gallery.forEach(function(g) { %>
+          <figure class="dv-photo"><img src="<%= g.src %>" alt="<%= g.alt %>" loading="lazy"><figcaption><%= g.alt %></figcaption></figure>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Customer proof -->
+  <% if (hasProof) { %>
+    <section class="section band-dark dv-section" id="proof" data-reveal>
+      <div class="container">
+        <span class="eyebrow eyebrow-light">Customer proof</span>
+        <h2 class="h2">Trusted on real projects.</h2>
+
+        <% sales.proof.testimonials.forEach(function(t) { %>
+          <blockquote class="dv-quote">
+            <p>&ldquo;<%= t.quote %>&rdquo;</p>
+            <footer><strong><%= t.name %></strong> &middot; <%= t.role %></footer>
+          </blockquote>
+        <% }); %>
+
+        <% if (divisionProjects.length) { %>
+          <div class="dv-projects">
+            <% divisionProjects.forEach(function(p) { %>
+              <a class="dv-project" href="/projects/<%= p.slug %>">
+                <img src="<%= p.img || p.bannerImage %>" alt="<%= p.title %>" loading="lazy">
+                <span class="dv-project-meta"><%= p.year %> &middot; <%= p.location %></span>
+                <span class="dv-project-title"><%= p.title %></span>
+              </a>
+            <% }); %>
+          </div>
+        <% } %>
+
+        <% if (divisionClients.length) { %>
+          <div class="dv-clients">
+            <span class="dv-clients-label">Clients include</span>
+            <% divisionClients.forEach(function(c) { %><img src="<%= c.logo %>" alt="<%= c.name %>" loading="lazy"><% }); %>
+          </div>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
+
+  <!-- 7 + 8. Dedicated enquiry form and direct contact -->
+  <section class="section dv-section dv-enquire" id="enquire">
+    <div class="container dv-enquire-grid">
+      <div class="dv-form-card">
+        <span class="eyebrow"><%= firm.name %></span>
+        <h2 class="h2"><%= sales.cta %>.</h2>
+        <p class="dv-body"><%= sales.ctaSub %></p>
+
+        <form class="dv-form" id="divisionForm" data-need="<%= sales.quoteKey %>" data-team="<%= firm.name %>" novalidate>
+          <div class="dv-form-grid">
+            <% sales.formFields.forEach(function(f) { %>
+              <label class="dv-field">
+                <span><%= f.label %></span>
+                <% if (f.type === 'select') { %>
+                  <select name="<%= f.name %>" data-label="<%= f.label %>" <%= f.productMap ? 'data-product-select' : '' %>>
+                    <option value="">Choose one</option>
+                    <% f.options.forEach(function(o) { %><option><%= o %></option><% }); %>
+                  </select>
+                <% } else { %>
+                  <input type="text" name="<%= f.name %>" data-label="<%= f.label %>" placeholder="<%= f.placeholder || '' %>" maxlength="200">
+                <% } %>
+              </label>
+            <% }); %>
+            <label class="dv-field">
+              <span>Your location <b>*</b></span>
+              <input type="text" name="location" placeholder="City or area" autocomplete="address-level2" maxlength="120" required>
+            </label>
+            <label class="dv-field">
+              <span>Phone number <b>*</b></span>
+              <span class="qq-phone"><span class="qq-prefix">+91</span><input type="tel" name="phone" inputmode="tel" placeholder="10-digit mobile" autocomplete="tel-national" maxlength="16" required></span>
+            </label>
+            <label class="dv-field">
+              <span>Your name</span>
+              <input type="text" name="name" autocomplete="name" maxlength="80">
+            </label>
+            <label class="dv-field">
+              <span>Company</span>
+              <input type="text" name="company" autocomplete="organization" maxlength="120">
+            </label>
+            <label class="dv-field dv-field-wide">
+              <span>Anything else we should know?</span>
+              <textarea name="message" rows="3" maxlength="2000" placeholder="Sizes, timelines, site details…"></textarea>
+            </label>
+            <div class="dv-field dv-field-wide">
+              <span>Drawing, photo or reference <em>(optional)</em></span>
+              <label class="qq-drop" data-dv-drop>
+                <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-dv-file>
+                <span class="qq-drop-text" data-dv-file-text>Tap to add a photo or PDF</span>
+                <button type="button" class="qq-drop-clear" data-dv-file-clear hidden aria-label="Remove file">&times;</button>
+              </label>
+            </div>
+          </div>
+          <div class="qq-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="qq-error" data-dv-error role="alert" hidden></p>
+          <div class="qq-actions">
+            <button type="submit" class="btn btn-primary qq-submit" data-dv-submit><%= sales.cta %> &rarr;</button>
+            <span class="qq-privacy">We only use your number to reply to this enquiry.</span>
+          </div>
+        </form>
+
+        <div class="qq-done dv-done" data-dv-done hidden tabindex="-1">
+          <span class="qq-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></span>
+          <h2 class="qq-title">We've received your requirement.</h2>
+          <p class="qq-sub">Our team will get in touch shortly.</p>
+          <% if (waNumber) { %><div class="qq-done-actions"><a class="btn btn-whatsapp" href="https://wa.me/<%= waNumber %>" target="_blank" rel="noopener">Need it sooner? WhatsApp us</a></div><% } %>
+        </div>
+      </div>
+
+      <aside class="dv-contact" aria-label="Direct contact">
+        <span class="eyebrow eyebrow-light">Direct contact</span>
+        <h3 class="dv-contact-title">Speak to the <%= firm.name %> team</h3>
+        <ul class="dv-people">
+          <% firm.contacts.forEach(function(c) { var parts = c.split(':'); %>
+            <li><strong><%= parts[0].trim() %></strong><% if (parts[1]) { %><span><%= parts[1].trim() %></span><% } %></li>
+          <% }); %>
+        </ul>
+        <div class="dv-contact-actions">
+          <% if (firm.tel) { %><a href="tel:<%= firm.tel %>" class="btn btn-primary" data-dv-call>Call now</a><% } %>
+          <% if (waNumber) { %><a href="https://wa.me/<%= waNumber %>" target="_blank" rel="noopener" class="btn btn-whatsapp" data-dv-whatsapp>WhatsApp</a><% } %>
+        </div>
+        <dl class="dv-contact-list">
+          <div><dt>Email</dt><dd><a href="mailto:sales@essarsons.in">sales@essarsons.in</a></dd></div>
+          <div><dt><%= firm.office %></dt><dd><%= firm.address %></dd></div>
+        </dl>
+        <% if (firm.map) { %><a href="<%= firm.map %>" target="_blank" rel="noopener" class="text-link text-link-light">Get directions &rarr;</a><% } %>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
+<script src="/js/division.js" defer></script>

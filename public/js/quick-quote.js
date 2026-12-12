@@ -83,6 +83,8 @@
       });
     });
   }
+  window.EssarQuote = { readAsDataURL: readAsDataURL, shrinkImage: shrinkImage, track: track };
+
   fileInput.addEventListener('change', function () {
     var f = fileInput.files && fileInput.files[0];
     if (!f) return clearFile();

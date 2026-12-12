@@ -11,8 +11,9 @@ const firms = require('./data/firms');
 const flagshipFirms = require('./data/flagshipFirms');
 const contactUnits = require('./data/contactUnits');
 const quoteRouting = require('./data/quoteRouting');
-const team = require('./data/team');
+const divisionSales = require('./data/divisionSales');
 const clients = require('./data/clients');
+const team = require('./data/team');
 const blogPosts = require('./data/blog');
 
 const app = express();
@@ -119,24 +120,40 @@ app.get('/blog/:slug', (req, res, next) => {
   });
 });
 
-app.get('/business/architectural-glass', (req, res) => {
-  const firm = flagshipFirms.architectural;
-  res.render('flagship', {
-    title: firm.name,
-    description: firm.tagline,
+// ---------------------------------------------------------------------------
+// Business pages: each division is a sales landing page (views/division.ejs).
+// `firm` holds the existing division data (name, contact, stats);
+// `sales` holds the landing-page content from data/divisionSales.js.
+// ---------------------------------------------------------------------------
+function renderDivision(res, slug, firm, seo) {
+  const sales = divisionSales[slug];
+  const contactPhone = (firm.tel || '').replace(/\D/g, '');
+  res.render('division', {
+    title: seo.title || firm.name,
+    description: seo.description || firm.tagline,
+    h1: seo.h1 || firm.name,
     firm,
-    projects: projectsFor('architectural').slice(0, 6),
+    sales,
+    slug,
+    contactPhone,
+    divisionProjects: projectsFor(sales.division).slice(0, 6),
+    divisionClients: clients.filter((c) => sales.proof.clients.includes(c.name)),
+  });
+}
+
+app.get('/business/architectural-glass', (req, res) => {
+  renderDivision(res, 'architectural-glass', flagshipFirms.architectural, {
+    title: 'Architectural Glass Supplier in Mumbai',
+    description: 'Toughened, laminated, back-painted and specialty glass, glass railings and structural glass — processed, supplied and installed by Essar Sons Group in Mumbai.',
+    h1: 'Architectural glass, processed and installed to spec.',
   });
 });
 
 app.get('/business/glass-wholesale', (req, res) => {
-  const firm = flagshipFirms.wholesale;
-  res.render('flagship', {
+  renderDivision(res, 'glass-wholesale', flagshipFirms.wholesale, {
     title: 'Laminated Glass Supplier in Maharashtra',
     description: 'Essar Sons Group is a laminated glass supplier in Maharashtra, wholesaling float, laminated and processed glass to retailers and fabricators across Mumbai, Pune, Surat and Nashik.',
     h1: "Glass Imports and Trading, Maharashtra's Laminated Glass Supplier.",
-    firm,
-    projects: projectsFor('wholesale').slice(0, 6),
   });
 });
 
@@ -163,6 +180,7 @@ app.get('/business/:firm', (req, res, next) => {
   const firm = firms[req.params.firm];
   if (!firm) return next();
   const seo = firmSeoOverrides[req.params.firm] || {};
+  if (divisionSales[req.params.firm]) return renderDivision(res, req.params.firm, firm, seo);
   res.render('firm', {
     title: seo.title || firm.name,
     description: seo.description || firm.tagline,
@@ -232,7 +250,15 @@ app.post('/api/quick-quote', express.json({ limit: '7mb' }), async (req, res) =>
   const phone = phoneDigits.length === 10 ? '91' + phoneDigits : phoneDigits;
 
   if (!route) return res.status(400).json({ ok: false, error: 'Please choose what you are looking for.' });
-  if (!industry) return res.status(400).json({ ok: false, error: 'Please choose your industry.' });
+  const source = body.source === 'division_page' ? 'division_page' : 'quick_quote';
+  if (!industry && source === 'quick_quote') return res.status(400).json({ ok: false, error: 'Please choose your industry.' });
+  const message = String(body.message || '').trim().slice(0, 2000);
+  const company = String(body.company || '').trim().slice(0, 120);
+  const details = Array.isArray(body.details)
+    ? body.details.slice(0, 10)
+        .map((d) => [String((d && d[0]) || '').trim().slice(0, 60), String((d && d[1]) || '').trim().slice(0, 200)])
+        .filter((d) => d[0] && d[1])
+    : [];
   if (!location) return res.status(400).json({ ok: false, error: 'Please add your location.' });
   if (phone.length < 10 || phone.length > 13) return res.status(400).json({ ok: false, error: 'Please enter a valid phone number.' });
 
@@ -247,25 +273,28 @@ app.post('/api/quick-quote', express.json({ limit: '7mb' }), async (req, res) =>
 
   const page = String(body.page || '').slice(0, 200);
   const prettyPhone = '+' + phone;
-  console.log('New quick quote:', { need: route.label, team: route.team, industry, location, phone: prettyPhone, page, file: !!attachments });
+  console.log('New quick quote:', { source, details, need: route.label, team: route.team, industry, location, phone: prettyPhone, page, file: !!attachments });
 
 
   try {
     const { error } = await resend.emails.send({
       from: ENQUIRY_FROM_EMAIL,
       to: SALES_EMAIL,
-      subject: `Quick quote [${route.team}]: ${route.label} — ${location}`,
+      subject: `${source === 'division_page' ? 'Enquiry' : 'Quick quote'} [${route.team}]: ${route.label} — ${location}`,
       attachments,
       html: `
         <h2 style="margin:0 0 12px">New quick quote for ${escapeHtml(route.team)}</h2>
         <p><strong>Looking for:</strong> ${escapeHtml(route.label)} <span style="color:#667">(${escapeHtml(route.hint)})</span></p>
-        <p><strong>Industry:</strong> ${escapeHtml(industry)}</p>
+        ${details.map((d) => `<p><strong>${escapeHtml(d[0])}:</strong> ${escapeHtml(d[1])}</p>`).join('')}
+        ${industry ? `<p><strong>Industry:</strong> ${escapeHtml(industry)}</p>` : ''}
         <p><strong>Location:</strong> ${escapeHtml(location)}</p>
         ${name ? `<p><strong>Name:</strong> ${escapeHtml(name)}</p>` : ''}
+        ${company ? `<p><strong>Company:</strong> ${escapeHtml(company)}</p>` : ''}
+        ${message ? `<p><strong>Message:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>` : ''}
         <p><strong>Phone:</strong> <a href="tel:${prettyPhone}">${prettyPhone}</a>
            &nbsp;·&nbsp; <a href="https://wa.me/${phone}">Reply on WhatsApp</a></p>
         <p><strong>Reference file:</strong> ${attachments ? 'attached' : 'none'}</p>
-        <p style="color:#667;font-size:13px">Sent from ${escapeHtml(page || 'essarsons.com')} via the Get a Quick Quote form.</p>
+        <p style="color:#667;font-size:13px">Sent from ${escapeHtml(page || 'essarsons.com')} via the ${source === 'division_page' ? 'division page enquiry form' : 'Get a Quick Quote form'}.</p>
       `,
     });
     if (error) throw error;

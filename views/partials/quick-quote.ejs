@@ -4,9 +4,16 @@
     qqDefault = quoteRouting.defaultFor(post.cta.links[0].href);
   }
 %>
-<button type="button" class="qq-launch" data-quick-quote aria-haspopup="dialog" aria-controls="quickQuote">
-  <span>Get a Quick Quote</span><span class="qq-launch-arrow" aria-hidden="true">&rarr;</span>
-</button>
+<% if (typeof sales !== 'undefined' && sales && sales.cta) { %>
+  <%# On business pages the sticky button jumps to that page's own enquiry form. %>
+  <a href="#enquire" class="qq-launch" data-dv-cta="sticky">
+    <span><%= sales.cta %></span><span class="qq-launch-arrow" aria-hidden="true">&rarr;</span>
+  </a>
+<% } else { %>
+  <button type="button" class="qq-launch" data-quick-quote aria-haspopup="dialog" aria-controls="quickQuote">
+    <span>Get a Quick Quote</span><span class="qq-launch-arrow" aria-hidden="true">&rarr;</span>
+  </button>
+<% } %>
 
 <dialog class="qq-dialog" id="quickQuote" aria-labelledby="qqTitle">
   <div class="qq-shell">
