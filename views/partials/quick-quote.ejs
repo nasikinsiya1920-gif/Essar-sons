@@ -1,0 +1,99 @@
+<%
+  var qqDefault = quoteRouting.defaultFor(currentPath);
+  if (!qqDefault && typeof post !== 'undefined' && post && post.cta && post.cta.links && post.cta.links[0]) {
+    qqDefault = quoteRouting.defaultFor(post.cta.links[0].href);
+  }
+%>
+<button type="button" class="qq-launch" data-quick-quote aria-haspopup="dialog" aria-controls="quickQuote">
+  <span>Get a Quick Quote</span><span class="qq-launch-arrow" aria-hidden="true">&rarr;</span>
+</button>
+
+<dialog class="qq-dialog" id="quickQuote" aria-labelledby="qqTitle">
+  <div class="qq-shell">
+    <button type="button" class="qq-close" data-qq-close aria-label="Close">&times;</button>
+
+    <form class="qq-form" id="quickQuoteForm" novalidate>
+      <header class="qq-head">
+        <span class="qq-eyebrow">Takes about 30 seconds</span>
+        <h2 class="qq-title" id="qqTitle">Get a quick quote</h2>
+        <p class="qq-sub">Tell us what you need. It goes straight to the right team, and they call you back.</p>
+      </header>
+
+      <fieldset class="qq-field">
+        <legend>What are you looking for?</legend>
+        <div class="qq-options">
+          <% quoteRouting.options.forEach(function(o) { %>
+            <label class="qq-option">
+              <input type="radio" name="need" value="<%= o.key %>" <%= o.key === qqDefault ? 'checked' : '' %> required>
+              <span class="qq-option-card">
+                <span class="qq-option-label"><%= o.label %></span>
+                <span class="qq-option-hint"><%= o.hint %></span>
+              </span>
+            </label>
+          <% }); %>
+        </div>
+      </fieldset>
+
+      <div class="qq-row">
+        <label class="qq-field">
+          <span class="qq-label">Which industry are you from?</span>
+          <select name="industry" required>
+            <option value="" selected disabled>Choose one</option>
+            <% quoteRouting.industries.forEach(function(i) { %><option><%= i %></option><% }); %>
+          </select>
+        </label>
+        <label class="qq-field">
+          <span class="qq-label">Your location</span>
+          <input type="text" name="location" placeholder="City or area, e.g. Virar West" autocomplete="address-level2" maxlength="120" required>
+        </label>
+      </div>
+
+      <div class="qq-row">
+        <label class="qq-field">
+          <span class="qq-label">Phone number</span>
+          <span class="qq-phone">
+            <span class="qq-prefix">+91</span>
+            <input type="tel" name="phone" inputmode="tel" placeholder="10-digit mobile" autocomplete="tel-national" maxlength="16" required>
+          </span>
+        </label>
+        <label class="qq-field">
+          <span class="qq-label">Your name <em>(optional)</em></span>
+          <input type="text" name="name" autocomplete="name" maxlength="80">
+        </label>
+      </div>
+
+      <div class="qq-field">
+        <span class="qq-label">Product reference or photo <em>(optional)</em></span>
+        <label class="qq-drop" id="qqDrop">
+          <input type="file" name="file" accept="image/jpeg,image/png,image/webp,application/pdf" id="qqFile">
+          <span class="qq-drop-text" id="qqDropText">Tap to add a photo or PDF</span>
+          <button type="button" class="qq-drop-clear" id="qqClear" hidden aria-label="Remove file">&times;</button>
+        </label>
+      </div>
+
+      <div class="qq-hp" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <p class="qq-error" id="qqError" role="alert" hidden></p>
+
+      <div class="qq-actions">
+        <button type="submit" class="btn btn-primary qq-submit" id="qqSubmit">Send my requirement &rarr;</button>
+        <span class="qq-privacy">We only use your number to reply to this enquiry.</span>
+      </div>
+    </form>
+
+    <div class="qq-done" id="quickQuoteDone" hidden tabindex="-1">
+      <span class="qq-check" aria-hidden="true">
+        <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+      </span>
+      <h2 class="qq-title">We've received your requirement.</h2>
+      <p class="qq-sub">Our team will get in touch shortly.</p>
+      <p class="qq-routed" id="qqRouted"></p>
+      <div class="qq-done-actions">
+        <a class="btn btn-whatsapp" id="qqWhatsApp" href="https://wa.me/<%= company.phone.replace(/\D/g, '') %>" target="_blank" rel="noopener">Need it sooner? WhatsApp us</a>
+        <button type="button" class="btn btn-outline" data-qq-close>Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>

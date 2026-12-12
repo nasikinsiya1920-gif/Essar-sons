@@ -1,4 +1,8 @@
+  <% if (typeof currentPath === 'undefined' || currentPath !== '/enquiry-received') { %>
+    <%- include('quick-quote') %>
+  <% } %>
   <script src="/js/main.js"></script>
+  <script src="/js/quick-quote.js" defer></script>
   <% if (typeof fireLeadEvent !== 'undefined' && fireLeadEvent) { %>
   <script>
     gtag('event', 'generate_lead', {
