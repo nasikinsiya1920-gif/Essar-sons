@@ -35,7 +35,7 @@ const options = [
   {
     key: 'lifting',
     label: 'Hoists & lifting',
-    hint: 'Chain and wire rope hoists, EOT cranes',
+    hint: 'Chain and wire rope hoists, winches, slings',
     unit: 'Industrial Lifting, Material Handling and Rigging Solutions',
     team: 'Industrial Lifting',
     paths: ['/business/lifters'],

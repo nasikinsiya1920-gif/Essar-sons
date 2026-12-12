@@ -3,11 +3,14 @@
 <%- include('partials/breadcrumb', { crumb: firm.name }) %>
 
 <%
-  var contactName = (firm.contacts[0] || '').split(':')[0].trim();
   var waNumber = contactPhone.length === 10 ? '91' + contactPhone : contactPhone;
   var hasSpecs = sales.specs && sales.specs.rows && sales.specs.rows.length;
   var hasProof = divisionProjects.length || sales.proof.testimonials.length || divisionClients.length;
-  var heroImg = (sales.gallery[0] && sales.gallery[0].src) || firm.heroImg;
+  var heroImg = sales.heroImg || (sales.gallery[0] && sales.gallery[0].src) || firm.heroImg;
+  // Headline: the first phrase in the display font, the rest in the body font.
+  var h1Split = h1.match(/^(.+?)(?:\s+—\s+|,\s+)(.+)$/);
+  var h1Main = h1Split ? h1Split[1] : h1;
+  var h1Sub = h1Split ? h1Split[2] : '';
 %>
 
 <main class="dv">
@@ -15,11 +18,11 @@
   <section class="dv-hero" style="background-image: linear-gradient(100deg, rgba(14,42,59,0.94) 0%, rgba(14,42,59,0.78) 48%, rgba(14,42,59,0.35) 100%), url('<%= heroImg %>')">
     <div class="container dv-hero-inner">
       <span class="eyebrow eyebrow-light"><%= firm.name %> &middot; Essar Sons Group</span>
-      <h1 class="dv-h1"><%= h1 %></h1>
+      <h1 class="dv-h1"><span class="dv-h1-main"><%= h1Main %></span><% if (h1Sub) { %> <span class="dv-h1-sub"><%= h1Sub %></span><% } %></h1>
       <p class="dv-lead"><%= sales.ctaSub %></p>
       <div class="dv-hero-ctas">
         <a href="#enquire" class="btn btn-primary dv-btn-lg" data-dv-cta="hero"><%= sales.cta %> &rarr;</a>
-        <% if (firm.tel) { %><a href="tel:<%= firm.tel %>" class="btn btn-outline-light dv-btn-lg" data-dv-call>Call <%= contactName || 'us' %></a><% } %>
+        <% if (firm.tel) { %><a href="tel:<%= firm.tel %>" class="btn btn-outline-light dv-btn-lg" data-dv-call>Call now</a><% } %>
       </div>
       <% if (firm.stats && firm.stats.length) { %>
         <dl class="dv-stats">
@@ -32,13 +35,15 @@
   <!-- In-page navigation -->
   <nav class="dv-subnav" aria-label="On this page">
     <div class="container dv-subnav-inner">
+      <div class="dv-subnav-links">
       <a href="#supply">What we supply</a>
       <a href="#products">Products</a>
       <a href="#industries">Industries</a>
       <% if (hasSpecs) { %><a href="#specs">Specifications</a><% } %>
       <a href="#photos">Photos</a>
       <% if (hasProof) { %><a href="#proof">Our work</a><% } %>
-      <a href="#enquire" class="dv-subnav-cta"><%= sales.cta %></a>
+      </div>
+      <a href="#enquire" class="dv-subnav-cta" data-dv-cta="subnav"><%= sales.cta %> &rarr;</a>
     </div>
   </nav>
 
@@ -70,7 +75,7 @@
       <div class="dv-products">
         <% sales.products.forEach(function(p) { %>
           <article class="dv-product <%= p.img ? 'has-img' : '' %>">
-            <% if (p.img) { %><div class="dv-product-img"><img src="<%= p.img %>" alt="<%= p.title %>" loading="lazy"></div><% } %>
+            <% if (p.img) { %><div class="dv-product-img <%= p.fit === 'contain' ? 'is-contain' : '' %>"><img src="<%= p.img %>" alt="<%= p.title %>" loading="lazy"<% if (p.pos) { %> style="object-position: <%= p.pos %>"<% } %>></div><% } %>
             <div class="dv-product-body">
               <h3><%= p.title %></h3>
               <p><%= p.desc %></p>

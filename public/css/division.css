@@ -154,3 +154,40 @@ html { scroll-behavior: smooth; }
 }
 /* Client logos on white tiles (keeps every logo legible on the dark band) */
 .dv-clients img { filter: none; opacity: 1; height: 72px; width: 150px; object-fit: contain; padding: 12px 18px; background: #fff; border-radius: 12px; }
+
+/* --- Revisions --------------------------------------------------------- */
+/* Headline: first phrase in the display font, the rest smaller in the body font */
+.dv-h1 { font-size: clamp(32px, 4.2vw, 58px); max-width: 22ch; }
+.dv-h1-main { display: block; }
+.dv-h1-sub {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(18px, 1.7vw, 25px);
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: rgba(255,255,255,0.78);
+  max-width: 38ch;
+}
+
+/* Product cut-outs on white, shown whole */
+.dv-product-img.is-contain { background: #fff; border-bottom: 1px solid var(--navy-14); }
+.dv-product-img.is-contain img { object-fit: contain; padding: 18px; }
+.dv-product:hover .dv-product-img.is-contain img { transform: scale(1.04); }
+
+/* Sticky top bar: links scroll, the CTA stays put on the right (also on phones) */
+.dv-subnav-inner { overflow: visible; gap: 16px; }
+.dv-subnav-links { display: flex; align-items: center; gap: 4px 26px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1; height: 100%; }
+.dv-subnav-links::-webkit-scrollbar { display: none; }
+.dv-subnav .dv-subnav-cta { flex: none; margin-left: 0; }
+@media (max-width: 640px) {
+  .dv-subnav-cta { display: inline-block !important; font-size: 11px; padding: 8px 12px; letter-spacing: 0.04em; }
+  .dv-subnav-links { gap: 4px 18px; }
+}
+/* Phones: the sticky bar is just the CTA, full width */
+@media (max-width: 640px) {
+  .dv-subnav-links { display: none; }
+  .dv-subnav-inner { height: 60px; }
+  .dv-subnav .dv-subnav-cta { flex: 1; text-align: center; font-size: 12px; padding: 11px 14px; }
+}

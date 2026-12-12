@@ -5,6 +5,9 @@
 // Anything still missing is listed in `todo` for each division. Those notes
 // are never shown on the page; they are a checklist for whoever maintains this.
 //
+// Images named stock-*.jpg are Unsplash photos (free under the Unsplash License),
+// used until real Essar photos of those products are available.
+//
 // quoteKey links the page's enquiry form to data/quoteRouting.js.
 // Product `key`s let a product card pre-select itself in the enquiry form.
 
@@ -27,13 +30,13 @@ module.exports = {
       ],
     },
     products: [
-      { key: 'toughened', title: 'Toughened glass', desc: 'Heat-strengthened safety glass for windows, doors, partitions and facades.', img: '/img/content/commercial-facade.jpg' },
+      { key: 'toughened', title: 'Toughened glass', desc: 'Heat-strengthened safety glass for windows, doors, partitions, shower enclosures and facades.', img: '/img/content/stock-toughened-glass-shower.jpg' },
       { key: 'laminated', title: 'Laminated glass', desc: 'Bonded safety glass that holds together when cracked. Used for floors, skylights and railings at height.', img: '/img/content/bridge-lookup.png' },
       { key: 'back-painted', title: 'Back-painted glass', desc: 'Opaque coloured glass for wall cladding and partitions, as used across nine Mumbai Metro stations.', img: '/img/projects/mumbai-metro-stations/mumbai-metro-stations-kashigaon-01.webp' },
-      { key: 'railings', title: 'Glass railings', desc: 'Framed, semi-frameless and spigot-mounted systems for balconies, staircases and terraces.', img: '/img/content/about-glass-highrise.jpg' },
+      { key: 'railings', title: 'Glass railings', desc: 'Framed, semi-frameless and spigot-mounted systems for balconies, staircases and terraces.', img: '/img/content/stock-glass-railing.jpg' },
       { key: 'mirror', title: 'Designer mirror & decorative glass', desc: 'Decorative mirror and processed glass for interiors, lounges and retail.', img: '/img/content/mirror-lounge.png' },
       { key: 'fire-radiation', title: 'Fire rated & radiation shield', desc: 'Certified fire rated and radiation shielding glass, for hospitals, labs and code-driven spaces.', img: '/img/content/fire-glass.jpg' },
-      { key: 'modular', title: 'Glass bricks & modular systems', desc: 'Glass bricks, pillars and modular system glass for partitions and displays.' },
+      { key: 'modular', title: 'Glass bricks & modular systems', desc: 'Glass bricks, pillars and modular system glass for partitions and displays.', img: '/img/content/stock-glass-bricks.jpg' },
       { key: 'structural', title: 'Glass floors, bridges & skywalks', desc: 'Engineered structural glass for builds others won’t attempt.', img: '/img/content/meril-glass-bridge.png' },
     ],
     industries: [
@@ -106,8 +109,8 @@ module.exports = {
     products: [
       { key: 'float', title: 'Clear float glass', desc: 'The baseline glass for windows, processing and fabrication, across thicknesses.', img: '/img/content/warehouse-space.png' },
       { key: 'laminated', title: 'Laminated glass', desc: 'Safety glass in bulk for fabricators, processors and project supply.', img: '/img/content/crate-lift.png' },
-      { key: 'toughened', title: 'Toughened glass', desc: 'Toughened sheets for fabricators and project volumes.' },
-      { key: 'patterned', title: 'Patterned glass', desc: 'Textured and figured glass for privacy and decoration.' },
+      { key: 'toughened', title: 'Toughened glass', desc: 'Toughened sheets for fabricators and project volumes.', img: '/img/content/stock-toughened-glass-shower.jpg' },
+      { key: 'patterned', title: 'Patterned glass', desc: 'Textured and figured glass for privacy and decoration.', img: '/img/content/stock-patterned-glass.jpg' },
       { key: 'mirror', title: 'Mirrors', desc: 'Mirror stock for retailers, fabricators and interior contractors.', img: '/img/content/mirror-lounge.png' },
       { key: 'processed', title: 'Processed glass', desc: 'Glass cut and processed to order before dispatch.', img: '/img/content/material-handling.png' },
     ],
@@ -204,33 +207,33 @@ module.exports = {
     quoteKey: 'lifting',
     division: 'lifters',
     cta: 'Find the right lifting equipment',
+    heroImg: '/img/content/lifters-hero-chain-hoists.jpg',
     ctaSub: 'Tell us the load, the lift height and how often you lift. We will recommend the right hoist and quote it.',
     supply: {
       headline: 'Hoists, lifting tackle and material handling, supplied nationwide.',
-      body: 'We supply chain hoists, wire rope hoists, EOT crane systems, winches, slings, clamps and material handling equipment to factories, construction sites and warehouses across India, sourced from vetted manufacturers at competitive rates.',
+      body: 'We supply chain hoists, wire rope hoists, winches, slings, clamps and material handling equipment to factories, construction sites and warehouses across India, sourced from vetted manufacturers at competitive rates.',
       points: [
         'Manual chain hoists from 1 to 20 tonnes',
         'Electric chain and wire rope hoists from 1 to 10 tonnes',
         'SR™ Premium Series mini electric hoists',
-        'Overhead (EOT) crane systems, supply only',
-        'Slings, lifting clamps, winches and pallet trucks',
+        'Electric winches for pulling and lifting',
+        'Slings, lifting clamps and pallet trucks',
         '500+ products, delivered pan-India',
       ],
     },
     products: [
       { key: 'manual-chain', title: 'Manual chain hoists', desc: '1 to 20 tonnes. For occasional lifts and sites without power.', img: '/img/content/lifters-hero-chain-hoists.jpg' },
-      { key: 'electric-chain', title: 'Electric chain hoists', desc: '1 to 10 tonnes. Precise positioning at lower lift heights.', img: '/img/content/lifters-electric-hoist.jpg' },
-      { key: 'wire-rope', title: 'Electric wire rope hoists', desc: '1 to 10 tonnes. Faster, taller and built for continuous duty.' },
-      { key: 'sr-mini', title: 'SR™ mini electric hoists', desc: 'PA 500 to PA 2000. Copper-core motor and thicker wire rope, for workshops and light lifting.' },
-      { key: 'eot', title: 'EOT crane systems', desc: 'Overhead crane systems for factories and warehouses (supply only).', img: '/img/content/warehouse-crane.png' },
+      { key: 'electric-chain', title: 'Electric chain hoists', desc: '1 to 10 tonnes. Precise positioning at lower lift heights.', img: '/img/content/lifting-electric-chain-hoist.png', fit: 'contain' },
+      { key: 'wire-rope', title: 'Electric wire rope hoists', desc: '1 to 10 tonnes. Faster, taller and built for continuous duty.', img: '/img/content/lifting-wire-rope-hoist.png', fit: 'contain' },
+      { key: 'sr-mini', title: 'SR™ mini electric hoists', desc: 'PA 500 to PA 2000. Copper-core motor and thicker wire rope, for workshops and light lifting.', img: '/img/content/lifting-sr-pa1000.jpg', pos: 'center 8%' },
       { key: 'slings', title: 'Slings & lifting clamps', desc: 'Webbing slings, wire ropes, lifting belts and clamps.', img: '/img/content/lifters-slings.jpg' },
-      { key: 'winches', title: 'Winches', desc: 'Electric and manual winches for pulling and lifting.' },
+      { key: 'winches', title: 'Electric winches', desc: 'Electric winches for pulling and lifting on site and in workshops.', img: '/img/content/lifting-electric-winch.png', fit: 'contain' },
       { key: 'material-handling', title: 'Pallet trucks & stackers', desc: 'Material handling equipment for warehouses and factories.', img: '/img/content/lifters-pallet-stacker.jpg' },
     ],
     industries: [
       { title: 'Factories & manufacturing', desc: 'Production lines, assembly and maintenance lifting.' },
       { title: 'Construction sites', desc: 'Material lifting and rigging on site.' },
-      { title: 'Warehouses & logistics', desc: 'Overhead cranes, stackers and pallet trucks.' },
+      { title: 'Warehouses & logistics', desc: 'Hoists, stackers and pallet trucks.' },
       { title: 'Workshops & garages', desc: 'Compact hoists for engines, dies and heavy parts.' },
       { title: 'Steel & heavy engineering', desc: 'High-capacity, high-duty lifting.' },
       { title: 'Railways & infrastructure', desc: 'Maintenance and installation lifting.' },
@@ -256,15 +259,14 @@ module.exports = {
       },
     },
     gallery: [
-      { src: '/img/content/warehouse-crane.png', alt: 'Overhead crane handling a load' },
+      { src: '/img/content/lifting-sr-pa1000.jpg', alt: 'SR™ PA 1000 mini electric hoist' },
       { src: '/img/content/lifters-hero-chain-hoists.jpg', alt: 'Chain hoists in stock' },
-      { src: '/img/content/lifters-electric-hoist.jpg', alt: 'Electric hoist' },
-      { src: '/img/content/lifters-slings.jpg', alt: 'Lifting slings' },
+      { src: '/img/content/lifters-pallet-stacker.jpg', alt: 'Pallet stacker in the warehouse' },
     ],
     catalogue: { href: 'https://alfalifters.com/', label: 'Browse the full catalogue on alfalifters.com' },
     proof: { clients: [], testimonials: [] },
     formFields: [
-      { name: 'product', label: 'Equipment', type: 'select', options: ['Manual chain hoist', 'Electric chain hoist', 'Electric wire rope hoist', 'SR™ mini electric hoist', 'EOT crane system', 'Slings & lifting clamps', 'Winch', 'Pallet truck / stacker', 'Not sure, please advise'], productMap: true },
+      { name: 'product', label: 'Equipment', type: 'select', options: ['Manual chain hoist', 'Electric chain hoist', 'Electric wire rope hoist', 'SR™ mini electric hoist', 'Slings & lifting clamps', 'Electric winch', 'Pallet truck / stacker', 'Not sure, please advise'], productMap: true },
       { name: 'capacity', label: 'Load to lift', type: 'text', placeholder: 'e.g. 2 tonnes' },
       { name: 'height', label: 'Lift height', type: 'text', placeholder: 'e.g. 6 m' },
       { name: 'usage', label: 'How often?', type: 'select', options: ['Occasionally', 'A few times a day', 'Continuously through the day'] },
